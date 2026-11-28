@@ -1,0 +1,1050 @@
+CONTENT OF module1.2.pdf — PAGE BY PAGE
+=======================================
+
+Source file : /Users/aniketpandey/Desktop/ejpt/originals/module1.2.pdf
+PDF title   : 1.2 Footprinting & Scanning
+TOTAL PAGES : 9
+SCREENSHOTS : 59 (every one reproduced below)
+
+These are the contents of this PDF, per page, taken from all the screenshot
+images attached in this PDF (PAGE 1 ... PAGE 9). Every page is covered and no
+slide, section, bullet, table, command, output or diagram is skipped.
+
+- The screenshots are from the instructor's video recordings.
+- Text that was cut off, hidden or misspelled in a screenshot has been
+  restored/corrected in the copy below.
+- Irrelevant clutter is omitted: video-player controls and timestamps,
+  browser/terminal window chrome, tab bars, scrollbars, progress bars,
+  "INE — EXPERTS AT MAKING YOU AN EXPERT" branding and similar.
+- Terminal output is reproduced as displayed. Where a screenshot starts in the
+  middle of a command's output, that is marked in place.
+
+
+PAGE 1
+======
+
+[1] COURSE TOPIC — INTRODUCTION TO NETWORK MAPPING
+
+Overview:
+- Networking Fundamentals
+- Host Discovery With Nmap
+- Port Scanning With Nmap
+- Host Fingerprinting With Nmap
+- Introduction To The Nmap Scripting Engine (NSE)
+- Firewall Detection & Evasion With Nmap
+- Nmap Scan Timing & Performance
+- Nmap Output & Verbosity
+
+
+[2] LEARNING OBJECTIVES
+
+- You will have a solid understanding of the importance of network mapping and
+  port scanning.
+- You will have a basic understanding of the OSI model and transport layer
+  protocols like TCP & UDP.
+- You will be able to comprehensively map out a network and discover different
+  hosts on a target network with Nmap.
+- You will be able to identify open ports on target hosts and identify the
+  services running on them.
+- You will be able to perform OS and service fingerprinting with Nmap.
+- You will have an understanding of how to detect and evade firewalls with Nmap.
+- You will be able to speed up or slow down Nmap scans depending on the target
+  environment.
+
+
+[3] PENETRATION TESTING METHODOLOGY
+
+Diagram of five columns, left to right:
+
+[Information Gathering]
+  Passive Information Gathering
+    - OSINT
+  Active Information Gathering
+    - Network Mapping
+    - Host Discovery
+    - Port Scanning
+    - Service Detection & OS Detection
+
+[Enumeration]
+  Service & OS Enumeration
+    - Service Enumeration
+    - User Enumeration
+    - Share Enumeration
+
+[Exploitation (Initial Access)]
+  Vulnerability analysis and threat modeling
+    - Vulnerability Analysis
+    - Vulnerability Identification
+  Exploitation
+    - Developing/Modifying Exploits
+    - Service Exploitation
+
+[Post-Exploitation]
+  Post Exploitation
+    - Local Enumeration
+    - Privilege Escalation
+    - Credential Access
+    - Persistence
+    - Defense Evasion
+    - Lateral Movement
+
+[Reporting]
+  Reporting
+    - Report Writing
+    - Recommendations
+
+
+[4] ACTIVE INFORMATION GATHERING
+
+Active information gathering, in the context of penetration testing, refers to
+the phase of the assessment where the tester actively interacts with the target
+system or network to collect data and identify potential vulnerabilities.
+
+This phase involves techniques that go beyond passive reconnaissance (where
+information is gathered without directly interacting with the target) and may
+include activities such as scanning, probing, and direct interaction with
+network services.
+
+
+PAGE 2
+======
+
+[1] SCANNING / NETWORK MAPPING
+
+Diagram:
+
+Information Gathering
+├── Passive Information Gathering
+│   ├── Domain & IP Analysis
+│   ├── Social Media
+│   ├── Search Engines
+│   ├── DNS Recon
+│   └── Google Dorks
+└── Active Information Gathering
+    ├── Scanning
+    │   ├── Network Mapping/Host Discovery
+    │   ├── Port Scanning
+    │   └── Service & OS Fingerprinting
+    └── Enumeration
+
+
+[2] NETWORK PROTOCOLS
+
+In computer networks, hosts communicate with each other through the use of
+network protocols.
+
+Network protocols ensure that different computer systems, using different
+hardware and software can communicate with each other.
+
+There are a large number of network protocols used by different services for
+different objectives/functionality.
+
+Communication between different hosts via protocols is transferred/facilitated
+through the use of packets.
+
+
+[3] PACKETS
+
+The header has a protocol-specific structure: this ensures that the receiving
+host can correctly interpret the payload and handle the overall communication.
+
+Diagram:
+
++----------------+-------------------------------------+
+|     Header     |              Payload                |
++----------------+-------------------------------------+
+
+
+[4] PACKETS
+
+The primary goal of networking is the exchange information between networked
+computers; this information is transferred by packets.
+
+Packets are nothing but streams of bits running as electric signals on physical
+media used for data transmission. (Ethernet, Wi-Fi etc)
+
+These electrical signals are then interpreted as bits (zeros and ones) that make
+up the information.
+
+
+[5] PACKETS
+
+The payload is the actual information being sent. It could be something like
+part of an email message or the content of a file during a download.
+
+Diagram:
+
++----------------+-------------------------------------+
+|     Header     |              Payload                |
++----------------+-------------------------------------+
+
+
+PAGE 3
+======
+
+[1] THE OSI MODEL
+
+The OSI (Open Systems Interconnection) model is a conceptual framework that
+standardizes the functions of a telecommunication or computing system into seven
+abstraction layers.
+
+It was developed by the International Organization for Standardization (ISO) to
+facilitate communication between different systems and devices, ensuring
+interoperability and understanding across a wide range of networking
+technologies.
+
+The OSI model is divided into seven layers, each representing a specific
+functionality in the process of network communication.
+
+
+[2] THE OSI MODEL — TABLE
+
+| # | OSI LAYER         | FUNCTION                                                                                                                                                          | EXAMPLES                              |
+|---|-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
+| 7 | APPLICATION LAYER | Provides network services directly to end-users or applications.                                                                                                  | HTTP, FTP, IRC, SSH, DNS              |
+| 6 | PRESENTATION LAYER| Translates data between the application layer and lower layers. Responsible for data format translation, encryption, and compression to ensure that data is        | SSL/TLS, JPEG, GIF, SSH, IMAP         |
+|   |                   | presented in a readable format.                                                                                                                                   |                                       |
+| 5 | SESSION LAYER     | Manages sessions or connections between applications. Handles synchronization, dialog control, and token management. (Interhost communication)                    | APIs, NetBIOS, RPC                    |
+| 4 | TRANSPORT LAYER   | Ensures end-to-end communication and provides flow control.                                                                                                       | TCP, UDP                              |
+| 3 | NETWORK LAYER     | Responsible for logical addressing and routing.(Logical Addressing)                                                                                               | IP, ICMP, IPSec                       |
+| 2 | DATA LINK LAYER   | Manages access to the physical medium and provides error detection. Responsible for framing, addressing, and error checking of data frames. (Physical addressing)  | Ethernet, PPP, Switches etc           |
+| 1 | PHYSICAL LAYER    | Deals with the physical connection between devices.                                                                                                               | USB, Ethernet Cables, Coax, Fiber, Hubs etc |
+
+
+[3] THE OSI MODEL
+
+The OSI model serves as a guideline for developing and understanding network
+protocols and communication processes.
+
+While it is a conceptual model, it helps in organizing the complex task of
+network communication into manageable and structured layers.
+
+NOTE: The OSI model is not a strict blueprint for every networking system but
+rather a reference model that aids in understanding and designing network
+architectures.
+
+
+[4] NETWORK LAYER PROTOCOLS
+
+Several key protocols operate at the network layer (Layer 3) of the OSI model.
+Here are some prominent network layer protocols:
+
+Internet Protocol (IP):
+- IPv4 (Internet Protocol version 4): The most widely used version of IP,
+  employing 32-bit addresses and providing the foundation for communication on
+  the Internet.
+- IPv6 (Internet Protocol version 6): Developed to address the limitations of
+  IPv4, it uses 128-bit addresses and offers an exponentially larger address
+  space.
+
+Internet Control Message Protocol (ICMP):
+- Used for error reporting and diagnostics. ICMP messages include ping (echo
+  request and echo reply), traceroute, and various error messages.
+
+
+[5] INTERNET PROTOCOL (IP) VERSIONS
+
+IPv4 (Internet Protocol version 4):
+- IPv4 is the most widely used version of IP and employs 32-bit addresses.
+  Each IPv4 address is represented as four sets of octets separated by dots
+  (e.g., 192.168.0.1).
+- IPv4 provides a finite address space, which has led to the adoption of IPv6 to
+  address the exhaustion of available IPv4 addresses.
+
+IPv6 (Internet Protocol version 6):
+- IPv6 was developed to overcome the limitations of IPv4 and provides a
+  significantly larger address space using 128-bit addresses.
+- IPv6 addresses are represented in hexadecimal notation (e.g.,
+  2001:0db8:85a3:0000:0000:8a2e:0370:7334).
+
+
+[6] NETWORK LAYER
+
+The Network Layer (Layer 3) of the OSI model is responsible for logical
+addressing, routing, and forwarding data packets between devices across
+different networks.
+
+Its primary goal is to determine the optimal path for data to travel from the
+source to the destination, even if the devices are on separate networks.
+
+The network layer abstracts the underlying physical network, allowing for the
+creation of a cohesive internetwork.
+
+
+[7] INTERNET PROTOCOL (IP)
+
+The Internet Protocol (IP) is a central protocol in the suite of protocols that
+form the foundation of the Internet.
+
+It operates at the network layer (Layer 3) of the OSI model and is responsible
+for logical addressing, routing, and the fragmentation and reassembly of data
+packets.
+
+IP enables communication between devices on different networks by providing a
+standardized way to identify and locate hosts.
+
+
+[8] INTERNET PROTOCOL (IP) FUNCTIONALITY
+
+Logical Addressing:
+- IP addresses serve as logical addresses assigned to network interfaces.
+- These addresses uniquely identify each device on a network.
+- IP addresses are hierarchical and structured based on network classes,
+  subnets, and CIDR (Classless Inter-Domain Routing) notation.
+
+Packet Structure:
+- IP organizes data into packets for transmission across networks. Each packet
+  consists of a header and payload.
+- The header contains essential information, including the source and
+  destination IP addresses, version number, time-to-live (TTL), and protocol
+  type.
+
+
+PAGE 4
+======
+
+[1] INTERNET PROTOCOL (IP) FUNCTIONALITY
+
+Fragmentation and Reassembly:
+- IP allows for the fragmentation of large packets into smaller fragments when
+  traversing networks with varying Maximum Transmission Unit (MTU) sizes.
+- The receiving host reassembles these fragments to reconstruct the original
+  packet.
+
+IP Addressing Types:
+- IP addresses can be classified into three types: unicast (one-to-one
+  communication), broadcast (one-to-all communication within a subnet), and
+  multicast (one-to-many communication to a selected group of devices).
+
+Subnetting:
+- Subnetting is a technique that divides a large IP network into smaller, more
+  manageable sub-networks. It enhances network efficiency and security.
+
+
+[2] IP HEADER FORMAT
+
+The IP protocol defines many different fields in the packet header. These fields
+contain binary values that the IPv4 services reference as they forward packets
+across the network.
+
+- IP Source Address - Packet Source
+- IP Destination Address - Packet Destination
+- Time-to-Live (TTL) - An 8-bit value that indicates the remaining life of the
+  packet.
+- Type-of-Service (ToS) - The Type-of-Service field contains an 8-bit binary
+  value that is used to determine the priority of each packet.
+- Protocol - This 8-bit value indicates the data payload type that the packet is
+  carrying
+
+
+[3] IPv4 HEADER FIELDS — TABLE (part 1)
+
+| Field                    | Purpose                                                                                                                                                                            |
+|--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Total Length (16 bits)   | Represents the total size of the IP packet, including both the header and the payload (data). The maximum size is 65,535 bytes.                                                     |
+| Identification (16 bits) | Used for reassembling fragmented packets. Each fragment of a packet is assigned the same identification value.                                                                      |
+| Flags (3 bits)           | Includes three flags related to packet fragmentation:                                                                                                                              |
+|                          | Reserved (bit 0): Always set to 0.                                                                                                                                                 |
+|                          | Don't Fragment (DF, bit 1): If set to 1, indicates that the packet should not be fragmented.                                                                                       |
+|                          | More Fragments (MF, bit 2): If set to 1, indicates that more fragments follow in a fragmented packet.                                                                              |
+
+
+[4] INTERNET PROTOCOL (IP) FUNCTIONALITY
+
+Internet Control Message Protocol (ICMP):
+- ICMP is closely associated with IP and is used for error reporting and
+  diagnostics. Common ICMP messages include echo request and echo reply, which
+  are used in the ping utility.
+
+Dynamic Host Configuration Protocol (DHCP):
+- DHCP is often used in conjunction with IP to dynamically assign IP addresses to
+  devices on a network, simplifying the process of network configuration.
+
+
+[5] IPv4 HEADER FIELDS — TABLE (part 2)
+
+| Field                   | Purpose                                                                                                                                                                            |
+|-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Version (4 bits)        | Indicates the version of the IP protocol being used. For IPv4, the value is 4.                                                                                                      |
+| Header Length (4 bits)  | Specifies the length of the IPv4 header in 32-bit words. The minimum value is 5, indicating a 20-byte header, and the maximum is 15, indicating a 60-byte header.                     |
+| Type of Service (8 bits)| Originally designed for specifying the quality of service, it includes fields such as Differentiated Services Code Point (DSCP) and Explicit Congestion Notification (ECN) to manage packet priority and congestion control. |
+
+
+[6] IPv4 HEADER FIELDS — TABLE
+
+(The instructor displays the same Total Length / Identification / Flags table
+shown in [3] of this page again — identical content.)
+
+
+[7] IPv4 HEADER FIELDS — TABLE (part 3)
+
+| Field                            | Purpose                                                                                                                                                    |
+|----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Time-to-Live (TTL, 8 bits)       | Represents the maximum number of hops (routers) a packet can traverse before being discarded. It is decremented by one at each hop.                          |
+| Protocol (8 bits)                | Identifies the higher-layer protocol that will receive the packet after IP processing. Common values include 6 for TCP, 17 for UDP, and 1 for ICMP.            |
+| Source IP Address (32 bits)      | Specifies the IPv4 address of the sender (source) of the packet.                                                                                             |
+| Destination IP Address (32 bits) | Specifies the IPv4 address of the intended recipient (destination) of the packet.                                                                             |
+
+
+[8] IP HEADER FORMAT — DIAGRAM
+
+IPv4 header format (bit-field layout, offsets in octets/bits):
+
+| Offsets | Octet | Bit | 0-31 (fields and widths)                                                        |
+|---------|-------|-----|----------------------------------------------------------------------------------|
+| 0       | 0     | 0   | Version (4) · IHL (4) · DSCP (6) · ECN (2) · Total Length (16)                   |
+| 4       | 32    | 32  | Identification (16) · Flags (3) · Fragment Offset (13)                           |
+| 8       | 64    | 64  | Time To Live (8) · Protocol (8) · Header Checksum (16)                           |
+| 12      | 96    | 96  | Source IP Address (32)                                                           |
+| 16      | 128   | 128 | Destination IP Address (32)                                                      |
+| 20      | 160   | 160 | (empty)                                                                          |
+| ⋮       | ⋮     | ⋮   | (empty rows)                                                                     |
+| 56      | 448   | 448 | Options (if IHL > 5)                                                             |
+
+
+PAGE 5
+======
+
+[1] RESERVED IPv4 ADDRESSES
+
+For example, some reserved intervals are:
+- 0.0.0.0 — 0.255.255.255 representing "this" network.
+- 127.0.0.0 — 127.255.255.255 representing the local host (e.g., your computer).
+
+You can find the details about the special use of IPv4 addresses in RFC5735.
+
+
+[2] TRANSPORT LAYER
+
+The Transport Layer is the fourth layer of the OSI (Open Systems Interconnection)
+model, and it plays a crucial role in facilitating communication between two
+devices across a network.
+
+This layer ensures reliable, end-to-end communication, handling tasks such as
+error detection, flow control, and segmentation of data into smaller units.
+
+The Transport Layer, is responsible for providing end-to-end communication and
+ensuring the reliable and ordered delivery of data between two devices on a
+network.
+
+
+[3] TCP
+
+TCP, or Transmission Control Protocol, is one of the main protocols operating at
+the Transport Layer (Layer 4) of the OSI model.
+
+It is a connection-oriented, reliable protocol that provides a dependable and
+ordered delivery of data between two devices over a network.
+
+TCP ensures that data sent from one application on a device is received
+accurately and in the correct order by another application on a different
+device.
+
+
+[4] TCP 3-WAY HANDSHAKE
+
+The TCP three-way handshake is a process used to establish a reliable connection
+between two devices before they begin data transmission.
+
+It involves a series of three messages exchanged between the sender (client) and
+the receiver (server).
+
+
+[5] TCP HEADER FIELDS — DIAGRAM
+
+| Offsets | Octet | Bit | 0-31 (fields and widths)                                                                                              |
+|---------|-------|-----|------------------------------------------------------------------------------------------------------------------------|
+| 0       | 0     | 0   | Source port (16) · Destination port (16)                                                                               |
+| 4       | 32    | 32  | Sequence number (32)                                                                                                   |
+| 8       | 64    | 64  | Acknowledgment number (if ACK set) (32)                                                                                |
+| 12      | 96    | 96  | Data offset (4) · Reserved (3) · CWR · ECE · URG · ACK · PSH · RST · SYN · FIN · Window Size (16)                      |
+| 16      | 128   | 128 | Checksum (16) · Urgent pointer (if URG set) (16)                                                                       |
+| 20      | 160   | 160 | Options (if data offset > 5. Padded at the end with "0" bits if necessary.)                                             |
+| ⋮       | ⋮     | ⋮   | (empty rows)                                                                                                           |
+| 56      | 448   | 448 |                                                                                                                        |
+
+
+[6] TCP CONTROL FLAGS
+
+Establishing a Connection:
+- SYN (Set): Initiates a connection request.
+- ACK (Clear): No acknowledgment yet.
+- FIN (Clear): No termination request.
+
+Establishing a Connection (Response):
+- SYN (Set): Acknowledges the connection request.
+- ACK (Set): Acknowledges the received data.
+- FIN (Clear): No termination request.
+
+
+[7] TCP PORT RANGE
+
+TCP (Transmission Control Protocol) uses port numbers to distinguish between
+different services or applications on a device.
+
+Port numbers are 16-bit unsigned integers, and they are divided into three
+ranges.
+
+The maximum port number in the TCP/IP protocol suite is 65,535.
+
+
+[8] TCP PORT RANGE
+
+Registered Ports (1024-49151): Port numbers from 1024 to 49151 are registered for
+specific services or applications. These are typically assigned by the IANA to
+software vendors or developers for their applications. While they are not
+standardized, they are often used for well-known services. Examples include:
+- 3389: Remote Desktop Protocol (RDP)
+- 3306: MySQL Database
+- 8080: HTTP alternative port
+- 27017: MongoDB Database
+
+
+PAGE 6
+======
+
+[1] TCP vs UDP — TABLE
+
+| Feature      | UDP                                                                  | TCP                                                                                |
+|--------------|----------------------------------------------------------------------|------------------------------------------------------------------------------------|
+| Connection   | Connectionless                                                       | 3-Way Handshake                                                                    |
+| Reliability  | Unreliable, no guaranteed delivery of packets                        | Reliable, guarantees delivery and order of packets and supports retransmission     |
+| Header Size  | Smaller header size, lower overhead                                  | Larger header size                                                                 |
+| Applications | VOIP, streaming, gaming                                              | HTTP, Email                                                                        |
+| Examples     | DNS, DHCP, SNMP, VoIP (e.g., SIP), online gaming.                    | HTTP, FTP, Telnet, SMTP (email), HTTPS.                                            |
+
+
+[2] NETSTAT — LISTENING PORTS ON THE LOCAL SYSTEM
+
+```
+ubuntu@kali:~$ netstat -antp
+(Not all processes could be identified, non-owned process info
+ will not be shown, you would have to be root to see it all.)
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address           Foreign Address        State       PID/Program name
+tcp        0      0 127.0.0.54:53           0.0.0.0:*              LISTEN      -
+tcp        0      0 127.0.0.53:53           0.0.0.0:*              LISTEN      -
+tcp        0      0 127.0.0.1:20241         0.0.0.0:*              LISTEN      -
+tcp        0      0 0.0.0.0:22              0.0.0.0:*              LISTEN      -
+tcp        0      0 10.0.0.66:50538         169.254.169.254:80     ESTABLISHED -
+tcp        0    448 10.0.0.66:22            49.47.135.188:51882    ESTABLISHED -
+tcp6       0      0 :::4444                 :::*                   LISTEN      825/python3
+tcp6       0      0 :::80                   :::*                   LISTEN      -
+tcp6       0      0 :::22                   :::*                   LISTEN      -
+tcp6       0      0 ::1:3350                :::*                   LISTEN      -
+tcp6       0      0 :::3389                 :::*                   LISTEN      -
+ubuntu@kali:~$
+```
+
+
+[3] HOST DISCOVERY TECHNIQUES
+
+Ping Sweeps (ICMP Echo Requests): Sending ICMP Echo Requests (ping) to a range of
+IP addresses to identify live hosts. This is a quick and commonly used method.
+
+ARP Scanning: Using Address Resolution Protocol (ARP) requests to identify hosts
+on a local network. ARP scanning is effective in discovering hosts within the
+same broadcast domain.
+
+TCP SYN Ping (Half-Open Scan): Sending TCP SYN packets to a specific port (often
+port 80) to check if a host is alive. If the host is alive, it responds with a TCP
+SYN-ACK. This technique is stealthier than ICMP ping.
+
+
+[4] PING SWEEPS
+
+Ping sweeps work by sending one or more specially crafted ICMP packets (Type 8 -
+echo request) to a host.
+
+If the destination host replies with an ICMP echo reply (Type 0) packet, then the
+host is alive/online.
+
+In the context of ICMP (Internet Control Message Protocol), the ICMP Echo Request
+and Echo Reply messages are used for the purpose of ping. These messages have
+specific ICMP type and code values associated with them.
+
+
+[5] PING SWEEPS
+
+ICMP Echo Request:
+- Type: 8
+- Code: 0
+
+ICMP Echo Reply:
+- Type: 0
+- Code: 0
+
+
+[6] FPING — PING SWEEP OF A SUBNET
+
+```
+root@attackdefense:~# fping -a -g 10.10.23.0/24
+```
+(no output yet at this point of the recording)
+
+
+[7] NMAP HOST DISCOVERY WITH -Pn vs WITHOUT
+
+```
+root@attackdefense:~# nmap -Pn 10.4.31.111
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 12:00 IST
+Stats: 0:00:01 elapsed; 0 hosts completed (1 up), 1 undergoing SYN Stealth Scan
+SYN Stealth Scan Timing: About 11.25% done; ETC: 12:01 (0:00:16 remaining)
+Nmap scan report for 10.4.31.111
+Host is up (0.0088s latency).
+Not shown: 993 filtered ports
+PORT      STATE SERVICE
+80/tcp    open  http
+135/tcp   open  msrpc
+139/tcp   open  netbios-ssn
+445/tcp   open  microsoft-ds
+3389/tcp  open  ms-wbt-server
+49154/tcp open  unknown
+49155/tcp open  unknown
+
+Nmap done: 1 IP address (1 host up) scanned in 4.85 seconds
+root@attackdefense:~# nmap -sn 10.4.31.111
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 12:02 IST
+Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn
+Nmap done: 1 IP address (0 hosts up) scanned in 3.10 seconds
+root@attackdefense:~#
+```
+
+
+[8] NMAP PING SWEEP USING IP PACKETS (--send-ip)
+
+```
+root@attackdefense:~# nmap -sn 10.10.22.0/24 --send-ip
+```
+Wireshark window title in the recording: "Capturing from eth1" — filter shows
+"No Packets" at that moment.
+
+
+PAGE 7
+======
+
+[1] TARGET LIST FILE + HOST DISCOVERY FROM A FILE (-iL)
+
+```
+root@attackdefense:~# vim targets.txt
+
+root@attackdefense:~# nmap -sn -iL targets.txt
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 15:04 IST
+Nmap done: 12 IP addresses (0 hosts up) scanned in 11.09 seconds
+root@attackdefense:~#
+```
+
+
+[2] DEFAULT PING SCAN vs TCP SYN PING (-PS)
+
+```
+root@attackdefense:~# nmap -sn 10.4.23.227
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 15:07 IST
+Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn
+Nmap done: 1 IP address (0 hosts up) scanned in 3.08 seconds
+root@attackdefense:~# nmap -sn -PS 10.4.23.227
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 15:08 IST
+Nmap scan report for 10.4.23.227
+Host is up (0.0083s latency).
+Nmap done: 1 IP address (1 host up) scanned in 0.10 seconds
+root@attackdefense:~#
+```
+
+
+[3] TCP SYN PING WITH SPECIFIC PORTS
+
+```
+root@attackdefense:~# nmap -sn -PS22 10.4.23.227
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 15:11 IST
+Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn
+Nmap done: 1 IP address (0 hosts up) scanned in 2.07 seconds
+root@attackdefense:~# nmap -sn -PS1-1000 10.4.23.227
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 15:12 IST
+Stats: 0:00:13 elapsed; 0 hosts completed (0 up), 1 undergoing Ping Scan
+Ping Scan Timing: About 6.00% done; ETC: 15:15 (0:03:24 remaining)
+Stats: 0:00:16 elapsed; 0 hosts completed (0 up), 1 undergoing Ping Scan
+Ping Scan Timing: About 60.65% done; ETC: 15:12 (0:00:10 remaining)
+Nmap scan report for 10.4.23.227
+Host is up (0.0080s latency).
+Nmap done: 1 IP address (1 host up) scanned in 17.53 seconds
+root@attackdefense:~# nmap -sn -PS3389 10.4.23.227
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 15:13 IST
+Nmap scan report for 10.4.23.227
+Host is up (0.0085s latency).
+Nmap done: 1 IP address (1 host up) scanned in 0.11 seconds
+root@attackdefense:~# nmap -sn -PS80,3389,445 10.4.23.227
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 15:13 IST
+Nmap scan report for 10.4.23.227
+Host is up (0.0082s latency).
+Nmap done: 1 IP address (1 host up) scanned in 0.09 seconds
+root@attackdefense:~#
+```
+
+
+[4] TCP ACK PING (-PA)
+
+```
+root@attackdefense:~# nmap -sn -PA 10.4.23.227
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 15:23 IST
+Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn
+Nmap done: 1 IP address (0 hosts up) scanned in 2.08 seconds
+root@attackdefense:~#
+```
+
+
+[5] ICMP ECHO PING (-PE)
+
+```
+root@attackdefense:~# nmap -sn -PE 10.4.23.227
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 15:31 IST
+Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn
+Nmap done: 1 IP address (0 hosts up) scanned in 2.12 seconds
+root@attackdefense:~# nmap -sn -PE 10.4.23.227
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 15:31 IST
+Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn
+Nmap done: 1 IP address (0 hosts up) scanned in 2.07 seconds
+root@attackdefense:~#
+```
+
+
+[6] VERBOSE PING SCAN (-sn -v -T4) vs TCP SYN PING ON SEVERAL PORTS
+
+```
+root@attackdefense:~# nmap -sn -v -T4 10.4.20.217
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 15:37 IST
+Initiating Ping Scan at 15:37
+Scanning 10.4.20.217 [4 ports]
+Completed Ping Scan at 15:37, 2.05s elapsed (1 total hosts)
+Nmap scan report for 10.4.20.217 [host down]
+Read data files from: /usr/bin/../share/nmap
+Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn
+Nmap done: 1 IP address (0 hosts up) scanned in 2.08 seconds
+           Raw packets sent: 8 (304B) | Rcvd: 0 (0B)
+root@attackdefense:~# nmap -sn -PS21,22,25,80,445,3389,8080 -T4 10.4.20.217
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 15:39 IST
+Nmap scan report for 10.4.20.217
+Host is up (0.0083s latency).
+Nmap done: 1 IP address (1 host up) scanned in 0.08 seconds
+root@attackdefense:~# nmap -sn -PS21,22,25,80,445,3389,8080 -T4 10.4.20.217
+```
+
+
+[7] AGGRESSIVE FULL-PORT SCAN
+
+```
+root@attackdefense:~# nmap -T4 -sS -sV -O --osscan-guess -p- 192.31.214.3
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 16:43 UTC
+```
+
+
+[8] SAME SCAN WITH --version-intensity 0
+
+```
+root@attackdefense:~# nmap -T4 -sS -sV --version-intensity 0 -O --osscan-guess -p- 192.31.214.3
+```
+(command typed in the recording; output not yet displayed)
+
+
+PAGE 8
+======
+
+[1] FULL PORT + VERSION + DEFAULT SCRIPT SCAN
+
+```
+root@attackdefense:~# nmap -sS -sV -sC -p- -T4 192.224.77.3
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 18:20 UTC
+```
+
+
+[2] SCRIPT OUTPUT (mongodb-info) + FINDING SCRIPTS FOR A SERVICE
+
+[screenshot starts in the middle of the running scan's output]
+
+```
+|       pinned = 0
+|       indexCounters
+|         hits = 2
+|         misses = 0
+|         missRatio = 0.0
+|         resets = 0
+|_        accesses = 2
+41288/tcp open  achat   AChat chat system
+55413/tcp open  ftp     vsftpd 3.0.3
+MAC Address: 02:42:C0:E0:4D:03 (Unknown)
+Service Info: OS: Unix
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 15.26 seconds
+root@attackdefense:~# ls -al /usr/share/nmap/scripts/ | grep -e "mongodb"
+-rw-r--r-- 1 root root 2578 Jan  9  2019 mongodb-brute.nse
+-rw-r--r-- 1 root root 2583 Jan  9  2019 mongodb-databases.nse
+-rw-r--r-- 1 root root 3663 Jan  9  2019 mongodb-info.nse
+root@attackdefense:~# nmap --script-help=mongodb-databases
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 18:26 UTC
+
+mongodb-databases
+Categories: default discovery safe
+https://nmap.org/nsedoc/scripts/mongodb-databases.html
+
+  Attempts to get a list of tables from a MongoDB database.
+root@attackdefense:~#
+```
+
+
+[3] SCRIPT OUTPUT (memcached-info) + SCRIPT HELP
+
+[screenshot starts in the middle of the running scan's output]
+
+```
+|       operation
+|         fastmod = 0
+|         scanAndOrder = 0
+|         idhack = 0
+|       version = 2.6.10
+|_      process = mongod
+41288/tcp open  memcached Memcached
+55413/tcp open  ftp       vsftpd 3.0.3
+MAC Address: 02:42:C0:E0:4D:03 (Unknown)
+Service Info: OS: Unix
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 12.47 seconds
+root@attackdefense:~# ls -al /usr/share/nmap/scripts/ | grep -e "memcached"
+-rw-r--r-- 1 root root 5655 Jan  9  2019 memcached-info.nse
+root@attackdefense:~# nmap --script-help=memcached-info
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 18:30 UTC
+
+memcached-info
+Categories: discovery safe
+https://nmap.org/nsedoc/scripts/memcached-info.html
+
+  Retrieves information (including system architecture, process ID, and
+  server time) from distributed memory object caching system memcached.
+root@attackdefense:~# nmap -sS -sV --script=memcached-info -p- -T4 192.224.77.3
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 18:30 UTC
+```
+
+
+[4] FTP SCRIPTS (ftp-anon, ftp-*)
+
+```
+Service Info: OS: Unix
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 15.14 seconds
+root@attackdefense:~# nmap -sS -sV --script=ftp-anon -p55413 -T4 192.224.77.3
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 18:34 UTC
+Nmap scan report for target-1 (192.224.77.3)
+Host is up (0.000036s latency).
+
+PORT      STATE SERVICE VERSION
+55413/tcp open  ftp     vsftpd 3.0.3
+MAC Address: 02:42:C0:E0:4D:03 (Unknown)
+Service Info: OS: Unix
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 3.62 seconds
+root@attackdefense:~# nmap -sS -sV --script=ftp-* -p55413 -T4 192.224.77.3
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2023-11-28 18:35 UTC
+Stats: 0:00:02 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 83.64% done; ETC: 18:35 (0:00:00 remaining)
+Stats: 0:00:03 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 83.64% done; ETC: 18:35 (0:00:00 remaining)
+Stats: 0:00:04 elapsed; 0 hosts completed (1 up), 1 undergoing Script Scan
+NSE Timing: About 81.67% done; ETC: 18:35 (0:00:01 remaining)
+
+root@attackdefense:~# nmap -sS -sV --script=ftp-anon -p55413 -T4 192.224.77.3
+```
+
+
+[5] NMAP HELP — SCAN TECHNIQUES, PORT SPECIFICATION, SERVICE/VERSION DETECTION
+
+```
+--system-dns: Use OS's DNS resolver
+--traceroute: Trace hop path to each host
+SCAN TECHNIQUES:
+-sS/sT/sA/sW/sM: TCP SYN/Connect()/ACK/Window/Maimon scans
+-sU: UDP Scan
+-sN/sF/sX: TCP Null, FIN, and Xmas scans
+--scanflags <flags>: Customize TCP scan flags
+-sI <zombie host[:probeport]>: Idle scan
+-sY/sZ: SCTP INIT/COOKIE-ECHO scans
+-sO: IP protocol scan
+-b <FTP relay host>: FTP bounce scan
+PORT SPECIFICATION AND SCAN ORDER:
+-p <port ranges>: Only scan specified ports
+  Ex: -p22; -p1-65535; -p U:53,111,137,T:21-25,80,139,8080,S:9
+--exclude-ports <port ranges>: Exclude the specified ports from scanning
+-F: Fast mode - Scan fewer ports than the default scan
+-r: Scan ports consecutively - don't randomize
+--top-ports <number>: Scan <number> most common ports
+--port-ratio <ratio>: Scan ports more common than <ratio>
+SERVICE/VERSION DETECTION:
+-sV: Probe open ports to determine service/version info
+--version-intensity <level>: Set from 0 (light) to 9 (try all probes)
+--version-light: Limit to most likely probes (intensity 2)
+--version-all: Try every single probe (intensity 9)
+--version-trace: Show detailed version scan activity (for debugging)
+```
+
+
+[6] FRAGMENTING PACKETS WITH -f AND --mtu
+
+```
+root@attackdefense:~# nmap -Pn -sS -sV -p80,445,3389 -f --mtu 32 10.4.27.83
+Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times will be slower.
+Starting Nmap 7.91 ( https://nmap.org ) at 2023-11-29 00:42 IST
+Nmap scan report for 10.4.27.83
+Host is up (0.011s latency).
+
+PORT      STATE  SERVICE      VERSION
+80/tcp    closed http
+445/tcp   open   microsoft-ds Microsoft Windows Server 2008 R2 - 2012 microsoft-ds
+3389/tcp  open   ssl/ms-wbt-server?
+Service Info: OS: Windows Server 2008 R2 - 2012; CPE: cpe:/o:microsoft:windows
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 66.16 seconds
+
+root@attackdefense:~# nmap -Pn -sS -sV -p80,445,3389 -f --mtu 4 10.4.27.83
+Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times will be slower.
+Data payload MTU must be >0 and multiple of 8
+
+QUITTING!
+
+root@attackdefense:~# nmap -Pn -sS -sV -p80,445,3389 -f --mtu 8 10.4.27.83
+Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times will be slower.
+Starting Nmap 7.91 ( https://nmap.org ) at 2023-11-29 00:44 IST
+```
+
+
+[7] ACK SCAN (-sA) — FILTERED vs UNFILTERED
+
+[screenshot starts in the middle of a previous scan's output]
+
+```
+Host is up (0.0096s latency).
+Not shown: 92 closed ports
+PORT      STATE SERVICE
+135/tcp   open  msrpc
+139/tcp   open  netbios-ssn
+445/tcp   open  microsoft-ds
+3389/tcp  open  ms-wbt-server
+49152/tcp open  unknown
+49153/tcp open  unknown
+49154/tcp open  unknown
+49155/tcp open  unknown
+
+Nmap done: 1 IP address (1 host up) scanned in 0.18 seconds
+root@attackdefense:~# nmap -Pn -sA -p445,3389 10.4.27.83
+
+Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times will be slower.
+Starting Nmap 7.91 ( https://nmap.org ) at 2023-11-29 00:33 IST
+Nmap scan report for 10.4.27.83
+Host is up (0.0093s latency).
+
+PORT     STATE      SERVICE
+445/tcp  filtered   microsoft-ds
+3389/tcp unfiltered ms-wbt-server
+
+Nmap done: 1 IP address (1 host up) scanned in 0.14 seconds
+root@attackdefense:~#
+```
+
+
+[8] CUSTOM PAYLOAD LENGTH + DECOYS (-f --data-length -D)
+
+```
+root@attackdefense:~# nmap -Pn -sS -sV -p445,3389 -f --data-length 200 -D 10.10.23.1,10.10.23.2 10.4.27.83
+
+Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times will be slower.
+Starting Nmap 7.91 ( https://nmap.org ) at 2023-11-29 00:52 IST
+```
+
+
+PAGE 9
+======
+
+[1] NMAP HELP — TIMING AND PERFORMANCE / FIREWALL-IDS EVASION AND SPOOFING
+
+```
+--osscan-limit: Limit OS detection to promising targets
+--osscan-guess: Guess OS more aggressively
+TIMING AND PERFORMANCE:
+Options which take <time> are in seconds, or append 'ms' (milliseconds),
+'s' (seconds), 'm' (minutes), or 'h' (hours) to the value (e.g. 30m).
+-T<0-5>: Set timing template (higher is faster)
+--min-hostgroup/max-hostgroup <size>: Parallel host scan group sizes
+--min-parallelism/max-parallelism <numprobes>: Probe parallelization
+--min-rtt-timeout/max-rtt-timeout/initial-rtt-timeout <time>: Specifies
+    probe round trip time.
+--max-retries <tries>: Caps number of port scan probe retransmissions.
+--host-timeout <time>: Give up on target after this long
+--scan-delay/--max-scan-delay <time>: Adjust delay between probes
+--min-rate <number>: Send packets no slower than <number> per second
+--max-rate <number>: Send packets no faster than <number> per second
+FIREWALL/IDS EVASION AND SPOOFING:
+-f; --mtu <val>: fragment packets (optionally w/given MTU)
+-D <decoy1,decoy2[,ME],...>: Cloak a scan with decoys
+-S <IP_Address>: Spoof source address
+-e <iface>: Use specified interface
+-g/--source-port <portnum>: Use given port number
+--proxies <url1,[url2],...>: Relay connections through HTTP/SOCKS4 proxies
+--data <hex string>: Append a custom payload to sent packets
+```
+[screenshot ends here]
+
+
+[2] SCAN RESULT AND NEXT SCAN WITH --host-timeout
+
+[screenshot starts in the middle of a running scan's output]
+
+```
+Stats: 0:00:38 elapsed; 255 hosts completed (2 up), 1 undergoing Script Scan
+NSE Timing: About 98.84% done; ETC: 01:11 (0:00:00 remaining)
+
+Stats: 0:00:41 elapsed; 255 hosts completed (2 up), 1 undergoing Script Scan
+NSE Timing: About 98.84% done; ETC: 01:11 (0:00:00 remaining)
+
+Stats: 0:00:43 elapsed; 255 hosts completed (2 up), 1 undergoing Script Scan
+NSE Timing: About 98.84% done; ETC: 01:11 (0:00:00 remaining)
+
+Stats: 0:00:44 elapsed; 255 hosts completed (2 up), 1 undergoing Script Scan
+NSE Timing: About 98.84% done; ETC: 01:11 (0:00:00 remaining)
+
+Stats: 0:00:45 elapsed; 255 hosts completed (2 up), 1 undergoing Script Scan
+NSE Timing: About 98.84% done; ETC: 01:11 (0:00:00 remaining)
+
+Nmap scan report for attackdefense.com (10.10.23.2)
+Host is up (0.0000050s latency).
+
+Not shown: 98 closed ports
+
+PORT      STATE SERVICE VERSION
+3389/tcp  open  ms-wbt-server xrdp
+10000/tcp open  http          Apache Tomcat 8.5.57
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+
+Nmap done: 256 IP addresses (2 hosts up) scanned in 45.63 seconds
+
+root@attackdefense:~# nmap -sS -sV -F --host-timeout 5s 10.10.23.0/24
+
+Starting Nmap 7.91 ( https://nmap.org ) at 2023-11-29 01:11 IST
+```

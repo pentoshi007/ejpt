@@ -1,0 +1,1096 @@
+CONTENT OF PDF: module1.1.pdf
+NOTE: These are the contents of this PDF, page by page, transcribed from all the screenshot images attached in each page of this PDF. Every page is covered in order, nothing skipped. Text that was cut off, hidden behind overlays or misspelled in the screenshots has been written in its corrected/intended form. Irrelevant screen clutter (browser chrome, bookmarks bars, extension ratings, video player controls, desktop panels) has been left out; only the learning content, commands and their output are kept.
+TOTAL PAGES: 13
+PDF TITLE: 1.1 Information Gathering
+
+
+================================================================
+PAGE 1
+================================================================
+
+1.1 Information Gathering
+
+[Screenshot: video slide]
+
+What is Information Gathering?
+
+* Information gathering is the first step of any penetration test and involves gathering or collecting information about an individual, company, website or system that you are targeting.
+* The more information you have on your target, the more successful you will be during the later stages of a penetration test.
+* Information gathering is typically broken down into two types:
+  - Passive information gathering - Involves gathering as much information as possible without directly engaging with the target.
+  - Active information gathering - Involves gathering as much information as possible by actively engaging with the target system. (You will require authorization in order to perform active information gathering.)
+
+
+[Screenshot: slide]
+
+Common Types of Targets
+
+During reconnaissance, targets are usually defined in one or more of the following ways:
+
+Domain-Based Targets
+Examples:
+* example.com
+* testsite.local
+
+A domain-based scope may include:
+* The primary domain
+* Subdomains (e.g., mail.example.com, admin.example.com)
+
+
+[Screenshot: slide]
+
+What is Target Scoping?
+
+* Target scoping is the process of defining exactly what systems, networks, or applications you are allowed to test.
+* In a penetration test, you are not testing "everything you can find."
+* You are testing only what has been explicitly authorized.
+* Fundamentally, in the context of information gathering, scoping answers one simple question:
+
+[Screenshot: video slide]
+
+What am I allowed to collect information about?
+
+
+[Screenshot: slide]
+
+Common Types of Targets
+
+IP-Based Targets
+Examples:
+* A single IP address: 192.168.1.10
+* A network range: 192.168.1.0/24
+
+IP-based scopes are common in internal or lab-based environments.
+
+
+[Screenshot: slide]
+
+Common Types of Targets
+
+Application-Based Targets
+Examples:
+* A specific web application
+* A login portal or API endpoint
+
+In this case, reconnaissance focuses on that application only, not the entire server.
+
+
+[Screenshot: slide]
+
+Scope
+
+In-Scope
+Assets you are allowed to:
+* Collect information from
+* Scan
+* Enumerate
+
+Out-of-Scope
+Assets you must not interact with.
+
+Examples:
+* Third-party services
+* External domains not listed in scope
+* Systems owned by another organization
+
+
+================================================================
+PAGE 2
+================================================================
+
+[Screenshot: slide]
+
+Passive Information Gathering
+
+Passive reconnaissance involves collecting information without directly interacting with the target systems.
+
+Characteristics:
++ No direct connection to target servers
++ Low risk of detection
++ Usually performed first
+
+Examples of passive recon data:
++ Domain registration information
++ DNS records
++ Public website content
++ Search engine results
++ Publicly available email addresses
+
+
+[Screenshot: slide]
+
+Active Information Gathering
+
+Active reconnaissance involves direct interaction with target systems.
+
+Characteristics:
++ Sends traffic to the target
++ Increased visibility
++ Typically performed after passive recon
+
+Examples of active recon data:
++ Live hosts
++ Open ports
++ Running services
++ Network responses
+
+(The slide is titled "Examples of passive recon data." but lists active recon data — corrected above.)
+
+
+[Screenshot: slide]
+
+What Information Are We Trying To Collect?
+
+During information gathering, your goal is to build a map of the target.
+
++ Domains and subdomains
++ IP addresses
++ Hosting infrastructure
++ Technologies and services
++ Open ports
++ Publicly exposed information
+
+
+================================================================
+PAGE 3
+================================================================
+
+[Screenshot: slide — diagram]
+
+Typical Recon Mapping Flow
+
+                          Define Target Scope
+                                  |
+                                  v
+                          Passive Reconnaissance
+                          /                      \
+                         v                        v
+              Active Reconnaissance               |
+                         |                        |
+                         v                        v
+              [Active Reconnaissance]        [Passive Reconnaissance]
+               Host Discovery                 Domains & Subdomains
+                     |                              |
+                     v                              v
+               Port Scanning                  DNS Records
+                     |                              |
+                     v                              v
+               Basic Service Identification   Whois Data
+                     |                              |
+                     v                              v
+               DNS Zone Transfer Testing      Website Footprinting
+                     |                              |
+                     |                              v
+                     |                        OSINT: Search Engines,
+                     |                        Emails, Breach Awareness
+                     |                              |
+                     v                              v
+              Organize Findings               Technology Fingerprinting
+                     |
+                     v
+              Proceed to Enumeration & Exploitation
+
+
+[Screenshot: slide]
+
+Recon Strategy
+
+Use the following four-step strategy during every engagement.
+
+Step 1: Define the Target
++ Identify the domain, IP address, or network range
++ Confirm what is in scope
+
+Step 2: Perform Passive Reconnaissance
++ Gather public information
++ Identify potential attack surfaces
++ Build initial understanding of the target
+
+
+[Screenshot: slide]
+
+Recon Strategy
+
+Use the following four-step strategy during every engagement.
+
+Step 3: Perform Active Reconnaissance
++ Discover live hosts
++ Identify open ports
++ Detect exposed services
+
+Step 4: Document & Organize Your Findings
++ Record domains, IPs, and ports
++ Prepare information for enumeration
++ Avoid repeating work later
+
+
+[Screenshot: slide]
+
+Common Mistakes
+
+The following are mistakes frequently made by beginners:
++ Starting scans without defining scope
++ Skipping passive reconnaissance
++ Scanning everything instead of relevant targets
++ Not documenting results
++ Trusting tool output without verification
++ Avoiding these mistakes will save time and improve accuracy.
+
+
+[Screenshot: slide]
+
+Key Takeaways
+
++ Target scoping defines what you are allowed to test
++ Passive recon comes before active recon
++ Reconnaissance is about collecting meaningful data
++ A structured approach improves results and efficiency
+
+
+================================================================
+PAGE 4
+================================================================
+
+[Screenshot: video slide]
+
+What are we looking for
+
++ IP addresses
++ Directories hidden from search engines
++ Names
++ Email addresses
++ Phone Numbers
++ Physical Addresses
++ Web technologies being used
+
+
+[Screenshot: terminal — DNS lookups with host]
+
+~ % host hackersploit.org
+hackersploit.org has address 172.67.202.99
+hackersploit.org has address 104.21.44.180
+hackersploit.org has IPv6 address 2606:4700:3031::6815:2cb4
+hackersploit.org has IPv6 address 2606:4700:3036::ac43:ca63
+hackersploit.org mail is handled by 0 _dc-mx.2c2a3526b376.hackersploit.org.
+~ % host aniketpandey.website
+aniketpandey.website has address 216.198.79.1
+aniketpandey.website mail is handled by 10 mx00.ionos.com.
+aniketpandey.website mail is handled by 10 mx01.ionos.com.
+~ %
+
+
+[Screenshot: browser — https://hackersploit.org/robots.txt]
+
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Disallow: /wp-content/uploads/wpo-plugins-tables-list.json
+
+[Page caption:] robots.txt and sitemap.xml files are important
+
+
+[Screenshot: browser — Mozilla Add-ons page for BuiltWith]
+
+BuiltWith
+by garazy
+
+BuiltWith is a web site profiler tool. Upon looking up a page, BuiltWith returns a list all the technologies in use on that page that it can find.
+
+
+[Screenshot: browser — Mozilla Add-ons page for Wappalyzer]
+
+Wappalyzer
+by Wappalyzer
+
+Identify technologies on websites
+
+[screenshot of the extension panel showing the technologies detected on a target site]
+
+
+================================================================
+PAGE 5
+================================================================
+
+[Screenshot: terminal — whatweb help and first scan]
+
+WhatWeb - Next generation web scanner version 0.5.2.
+Developed by Andrew Horton (urbanadventurer) and Brendan Coles (bcoles)
+Homepage: https://www.morningstarsecurity.com/research/whatweb
+
+Usage: whatweb [options] <URLs>
+
+ <TARGETs>                     Enter URLs, hostnames, IP addresses, filenames or
+                               IP ranges in CIDR, X.X.X-X, or X.X.X.X-X.X.X.X
+                               format.
+ --input-file=FILE, -i         Read targets from a file.
+
+ --aggression, -a=LEVEL        Set the aggression level. Default: 1.
+ 1. Stealthy                   Makes one HTTP request per target and also
+                               follows redirects.
+ 3. Aggressive                 If a level 1 plugin is matched, additional
+                               requests will be made.
+
+ --list-plugins, -l            List all plugins.
+ --info-plugins, -I=[SEARCH]   List all plugins with detailed information.
+                               Optionally search with a keyword.
+
+ --verbose, -v                 Verbose output includes plugin descriptions.
+
+Note: This is the short usage help. For the complete usage help use -h or --help.
+
+kali@kali:~$ whatweb hackersploit.org
+
+
+[Screenshot: terminal — whois]
+
+kali@kali:~$ whois hackersploit.org
+
+Domain Name: HACKERSPLOIT.ORG
+Registry Domain ID: D402200000005731492-LROR
+Registrar WHOIS Server:
+Registrar URL: http://www.namecheap.com
+Updated Date: 2022-02-05T16:01:46Z
+Creation Date: 2018-04-05T11:27:07Z
+Registry Expiry Date: 2023-04-05T11:27:07Z
+Registrar Registration Expiration Date:
+Registrar: NameCheap, Inc.
+Registrar IANA ID: 1068
+Registrar Abuse Contact Email: abuse@namecheap.com
+Registrar Abuse Contact Phone: +1.6613102107
+Reseller:
+Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+Registrant Organization: Privacy service provided by Withheld for Privacy ehf
+Registrant State/Province: Capital Region
+Registrant Country: IS
+Name Server: JIM.NS.CLOUDFLARE.COM
+Name Server: DEE.NS.CLOUDFLARE.COM
+DNSSEC: unsigned
+URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/
+>>> Last update of WHOIS database: 2022-05-02T21:45:48Z <<
+
+
+[Screenshot: browser — Netcraft site report for https://aniketpandey.website]
+
+Site report for https://aniketpandey.website
+
+Background
+Site title: Aniket Pandey | Full-Stack Developer & Cybersecurity Analyst
+Date first seen: March 2026
+Site rank: Not Present
+Primary language: English
+Description: Full-stack web developer and cybersecurity analyst with hands-on experience in MERN stack development, penetration testing, and threat intelligence.
+
+Network
+Site: https://aniketpandey.website
+Domain: aniketpandey.website
+
+
+[Screenshot: browser — DNSDumpster, https://dnsdumpster.com]
+
+Enter a Domain to Test
+aniketpandey.website
+Start Test!
+
+>> Free users are limited to 50 results for a single domain. Get 12 months Plus Access - on Sale Now.
+
+System | Locations | Hosting / Networks | Services / Banners
+
+Hosting: CLOUDFLARENET, IONOS-AS - IONOS
+Services: cloudflare
+
+A Records (subdomains from dataset)
+Host | IP | ASN | ASN Name | Open Services (from DB) | RevIP
+
+
+[Screenshot: browser — HTTrack Website Copier, https://www.httrack.com]
+
+HTTrack Website Copier - Free Software Offline Browser (GNU GPL)
+Version 3.49-2 (05/20/2017)
+Engine fixes (keep-alive, redirects, new hashtables, unit tests)
+
+Welcome
+HTTrack is a free (GPL, libre/free software) and easy-to-use offline browser utility.
+It allows you to download a World Wide Web site from the Internet to a local directory, building recursively all directories, getting HTML, images, and other files from the server to your computer. HTTrack arranges the original site's relative link-structure. Simply open a page of the "mirrored" website in your browser, and you can browse the site from link to link, as if you were viewing it online. HTTrack can also update an existing mirrored site, and resume interrupted downloads. HTTrack is fully configurable, and has an integrated help system.
+WinHTTrack is the Windows (from Windows 2000 to Windows 10 and above) release of HTTrack, and WebHTTrack the Linux/Unix/BSD release.
+
+
+[Screenshot: browser — Netcraft site report for https://hackersploit.org]
+
+Sender Policy Framework
+A host's Sender Policy Framework (SPF) describes who can send mail on its behalf. This is done by publishing an SPF record containing a series of rules. Each rule consists of a qualifier followed by a specification of which domains to apply this qualifier to. For more information please see open-spf.org.
+
+Qualifier        Mechanism        Argument
++ (Pass)         a                my.hackersploit.org
+~ (SoftFail)     all
+
+DMARC (Domain-based Message Authentication, Reporting and Conformance) is a mechanism for domain owners to indicate how mail purporting to originate from their domain should be authenticated. It builds on SPF and DKIM, providing a method to set policy and to give reporting of failures. For more information please see dmarc.org.
+
+This host does not have a DMARC record.
+
+Web Trackers
+Web Trackers are third-party resources loaded onto a webpage. Trackable resources include social sharing widgets, javascript files, and images. These trackers can be used to monitor individual user behaviour across the web. Data derived from these trackers are primarily used for advertising or analytics purposes.
+
+5 known trackers were identified.
+
+
+[Screenshot: terminal — dnsrecon]
+
+kali@kali:~$ dnsrecon -d zonetransfer.me
+
+[*] Performing General Enumeration of Domain: zonetransfer.me
+[-] DNSSEC is not configured for zonetransfer.me
+[*]      SOA nsztm1.digi.ninja 81.4.108.41
+[*]      NS nsztm1.digi.ninja 81.4.108.41
+[*]      Bind Version for 81.4.108.41 b"It's a secret"
+[*]      NS nsztm2.digi.ninja 34.225.33.2
+[*]      Bind Version for 34.225.33.2 b'One more than you'
+[*]      MX ASPMX5.GOOGLEMAIL.COM 142.250.157.26
+[*]      MX ALT1.ASPMX.L.GOOGLE.COM 142.251.9.26
+[*]      MX ASPMX4.GOOGLEMAIL.COM 74.125.200.26
+[*]      MX ASPMX2.GOOGLEMAIL.COM 142.250.150.27
+[*]      MX ASPMX3.GOOGLEMAIL.COM 142.250.150.27
+[*]      MX ALT2.ASPMX.L.GOOGLE.COM 74.125.200.27
+[*]      MX ASPMX.L.GOOGLE.COM 108.177.119.26
+[*]      MX ASPMX5.GOOGLEMAIL.COM 2607:f8b0:400e:c00::1b
+[*]      MX ALT1.ASPMX.L.GOOGLE.COM 2a00:1450:4010:c1c::1a
+[*]      MX ASPMX4.GOOGLEMAIL.COM 2404:6800:4008:c13::1b
+[*]      MX ASPMX2.GOOGLEMAIL.COM 2a00:1450:4010:c1c::1b
+[*]      MX ASPMX3.GOOGLEMAIL.COM 2a00:1450:4010:c1c::1b
+[*]      MX ALT2.ASPMX.L.GOOGLE.COM 2404:6800:4003:c00::1b
+[*]      MX ASPMX.L.GOOGLE.COM 2a00:1450:4025:402::1b
+[*]      A zonetransfer.me 5.196.105.14
+[*]      TXT zonetransfer.me google-site-verification=tyP28J7JAUHA9fw2sHXMgcCC0I6XBmmoVi04VlMewxA
+[*] Enumerating SRV Records
+[+] {'type': 'SRV', 'name': '_sip._tcp.zonetransfer.me', 'target': 'www.zonetransfer.me', 'address': '5.196.105.14', 'port': '5060'}
+
+
+[Screenshot: terminal — wafw00f]
+
+wafw00f airtel.in
+
+[*] Checking https://airtel.in
+[+] The site https://airtel.in is behind Kona SiteDefender (Akamai) WAF.
+[~] Number of requests: 2
+
+wafw00f google.com
+
+                     /\
+                    ( W00f! )
+                     \ ____/
+                     ,,    __            404 Hack Not Found
+                    |||  __     _   _   _ __
+                    ||| /  \   / \_/ \ / _\   405 Not Allowed
+                    ||| \__/   | | | |/ /_\ \  403 Forbidden
+                    |||    ___  \___/  \__/   502 Bad Gateway
+                    |||   /   \                 500 Internal Error
+                     \\__| O |__//
+                        \_____/
+
+   ~ WAFW00F : v2.4.2 ~
+   The Web Application Firewall Fingerprinting Toolkit
+
+[*] Checking https://google.com
+[+] Generic Detection results:
+[*] The site https://google.com seems to be behind a WAF or some sort of security solution
+[~] Reason: The server returns a different response code when an attack string is used.
+    Normal response code is "200", while the response code to a file inclusion attack is "404"
+[~] Number of requests: 6
+
+
+================================================================
+PAGE 6
+================================================================
+
+[Screenshot: browser — GitHub, https://github.com/aboul3la/Sublist3r]
+
+About Sublist3r
+
+Sublist3r is a python tool designed to enumerate subdomains of websites using OSINT. It helps penetration testers and bug hunters collect and gather subdomains for the domain they are targeting. Sublist3r enumerates subdomains using many search engines such as Google, Yahoo, Bing, Baidu and Ask. Sublist3r also enumerates subdomains using Netcraft, Virustotal, ThreatCrowd, DNSdumpster and ReverseDNS.
+
+subbrute was integrated with Sublist3r to increase the possibility of finding more subdomains using bruteforce with an improved wordlist. The credit goes to TheRook who is the author of subbrute.
+
+
+[Screenshot: terminal — Sublist3r]
+
+sublist3r -d hackersploit.org -e google,yahoo
+
+
+[Screenshot: browser — Google search]
+
+site:ine.com inurl:forum
+
+4 results (0.25 seconds)
+
+https://ine.com > blog > 2008-05-29-new-forum-for-be...
+New Forum For Beta Volume | Labs | INE
+29 May 2008 - I've setup a new forum for the new Volume 1 Version 5 content. Please post all questions and comments about it here.
+
+https://community.ine.com > ine-community-forum-traf...
+INE Community Forum Traffic
+Is there any way the INE site can have an active link to push traffic to the Community Forum. I notice once I log into my account there really aren't any ...
+
+https://community.ine.com > elearnsecurity-community...
+eLearnSecurity community vs INE community forum - General
+6 Jun 2021 - Now there are two community forums. eLearnSecurity community forum : https://community.elearnsecurity.com/ INE community forum How they are ...
+
+https://community.ine.com > canine-and-feline-forum-s...
+canINE and felINE forum - Share your pets! - General - INE ...
+canINE and felINE forum - Share your pets! ... I'll go first! I have Mesa, the black lab, and Sweetie ...
+
+[Page caption:] sublist3r is a passive recon tool, not active
+
+
+================================================================
+PAGE 7
+================================================================
+
+[Screenshot: browser — Google search]
+
+site:*.ine.com intitle:admin
+
+About 4 results (0.24 seconds)
+
+https://my.ine.com > ITEssentials > learning-paths > mic...
+Microsoft 365 Teams Admin - My Ine
+Teams Administrators will be required to plan, configure, deploy, and troubleshoot workloads within Office 365 and Microsoft Teams. This learning path covers ...
+
+https://community.ine.com > from-xss-to-domain-admi...
+From XSS to Domain Admin - PTP Lab - INE Community
+23 Mar 2022 - Hi everyone! I'm trying to work on " From XSS to Domain Admin" Lab for the eCPPT exam. However, as often happen, when I try to use ...
+
+Images for site:*.ine.com intitle:admin
+
+
+[Screenshot: browser — Google search]
+
+intitle:index of
+
+About 44,300,000 results (0.31 seconds)
+
+https://www.welovedogs.jp > movie
+Index of /movie
+Name                Last modified        Size
+Parent Directory                        -
+video_001.mp4       2017-06-17 14:49    409M
+video_002.mp4       2019-04-10 17:01    279M
+
+https://hls.gsfc.nasa.gov > data
+Index of /data
+Index of /data ; [PARENTDIR], Parent Directory ; [DIR], other/, 2022-01-21 15:01 ; [DIR], v1.4/, 2022-03-17 15:55 ...
+
+https://www.heritage.org > ...
+2022 Index of Economic Freedom - The Heritage Foundation
+Index of Economic Freedom measures economic freedom of 184 countries based on trade freedom, business freedom, investment freedom, and property rights.
+
+https://www.w3schools.com > python > ref_list_index
+
+
+[Screenshot: browser — Google Hacking Database, https://www.exploit-db.com/google-hacking-database]
+
+EXPLOIT DATABASE
+Google Hacking Database
+
+Showing 1 to 15 of 7,341 entries
+
+Date        Dork                                                                    Category
+2022-01-12  site:vps-*.vps.ovh.net                                                  Web Server Detection
+2022-01-12  inurl:adminpanel site:gov.*                                            Footholds
+2021-11-19  site:gov.* intitle:"index of" *.csv                                    Files Containing Juicy Info
+2021-11-19  site:papaly.com + keyword                                              Files Containing Juicy Info
+2021-11-19  Fwd: intitle:"Index of /" intext:"resource/"                           Files Containing Juicy Info
+2021-11-19  Google to wordpress                                                     Files Containing Juicy Info
+2021-11-19  Fwd: intitle:"atvise - next generation"                                Files Containing Juicy Info
+2021-11-18  inurl:admin filetype:xlsx site:gov.*                                   Files Containing Juicy Info
+2021-11-18  inurl:"*admin | login" | inurl:.php | .asp                              Pages Containing Login Portals
+2021-11-18  intitle:index of settings.py                                            Files Containing Juicy Info
+2021-11-18  inurl:/intranet/login.php                                               Pages Containing Login Portals
+2021-11-18  inurl:/wp-content/uploads/ inurl:"robots.txt" "Disallow:" filetype:txt  Files Containing Juicy Info
+2021-11-18  site:postman.com + keyword                                              Files Containing Juicy Info
+
+
+[Screenshot: terminal — theHarvester]
+
+s3rpent@stronghold:~ $ theHarvester -d INE -b duckduckgo
+
+*******************************************************************
+*                    [theHarvester ASCII-art banner]              *
+*                                                                 *
+* theHarvester 4.7.1                                              *
+* Coded by Christian Martorella                                   *
+* Edge-Security Research                                          *
+* cmartorella@edge-security.com                                   *
+*                                                                 *
+*******************************************************************
+
+[*] Target: INE
+
+
+[Screenshot: terminal — theHarvester with multiple sources]
+
+s3rpent@stronghold:~ $ theHarvester -d zonetransfer.me -b duckduckgo,baidu,bing,yahoo,urlscan,crt.sh,intelx,otx,rapiddns,whoisxml,tomba
+
+*******************************************************************
+*                    [theHarvester ASCII-art banner]              *
+*                                                                 *
+* theHarvester 4.7.1                                              *
+* Coded by Christian Martorella                                   *
+* Edge-Security Research                                          *
+* cmartorella@edge-security.com                                   *
+*                                                                 *
+*******************************************************************
+
+[*] Target: zonetransfer.me
+
+[!] Missing API key for Intelx.
+[!] Missing API key for Tomba Key and/or Secret.
+[!] Missing API key for whoisxml.
+
+[*] Searching Bing.
+
+
+================================================================
+PAGE 8
+================================================================
+
+[Screenshot: video slide]
+
+DNS
+
+Domain Name System (DNS) is a protocol that is used to resolve domain names/hostnames to IP addresses.
+
+During the early days of the internet, users would have to remember the IP addresses of the sites that they wanted to visit, DNS resolves this issue by mapping domain names (easier to recall) to their respective IP addresses.
+
+A DNS server (nameserver) is like a telephone directory that contains domain names and their corresponding IP addresses.
+
+A plethora of public DNS servers have been set up by companies like Cloudflare (1.1.1.1) and Google (8.8.8.8). These DNS servers contain the records of almost all domains on the internet.
+
+
+[Screenshot: video slide]
+
+DNS Records
+
+A       - Resolves a hostname or domain to an IPv4 address.
+AAAA    - Resolves a hostname or domain to an IPv6 address.
+NS      - Reference to the domains nameserver.
+MX      - Resolves a domain to a mail server.
+CNAME   - Used for domain aliases.
+TXT     - Text record.
+HINFO   - Host information.
+SOA     - Domain authority.
+SRV     - Service records.
+PTR     - Resolves an IP address to a hostname
+
+
+[Screenshot: video slide]
+
+DNS Interrogation
+
+DNS interrogation is the process of enumerating DNS records for a specific domain.
+
+The objective of DNS interrogation is to probe a DNS server to provide us with DNS records for a specific domain.
+
+This process can provide with important information like the IP address of a domain, subdomains, mail server addresses etc.
+
+
+[Screenshot: video slide]
+
+DNS Zone Transfer
+
+In certain cases DNS server admins may want to copy or transfer zone files from one DNS server to another. This process is known as a zone transfer.
+
+If misconfigured and left unsecured, this functionality can be abused by attackers to copy the zone file from the primary DNS server to another DNS server.
+
+A DNS Zone transfer can provide penetration testers with a holistic view of an organization's network layout.
+
+Furthermore, in certain cases, internal network addresses may be found on an organization's DNS servers.
+
+
+[Screenshot: terminal — dnsenum help]
+
+kali@kali:~$ dnsenum --help
+dnsenum VERSION:1.2.6
+
+Usage: dnsenum [Options] <domain>
+[Options]:
+Note: If no -f tag supplied will default to /usr/share/dnsenum/dns.txt or
+the dns.txt file in the same directory as dnsenum.pl
+
+GENERAL OPTIONS:
+--dnsserver <server>
+        Use this DNS server for A, NS and MX queries.
+--enum
+        Shortcut option equivalent to --threads 5 -s 15 -w.
+-h, --help
+        Print this help message.
+--noreverse
+        Skip the reverse lookup operations.
+--nocolor
+        Disable ANSIColor output.
+--private
+        Show and save private ips at the end of the file domain_ips.txt.
+--subfile <file>
+        Write all valid subdomains to this file.
+-t, --timeout <value>
+        The tcp and udp timeout values in seconds (default: 10s).
+--threads <value>
+        The number of threads that will perform different queries.
+-v, --verbose
+        Be verbose: show all the progress and all the error messages.
+
+GOOGLE SCRAPING OPTIONS:
+-p, --pages <value>
+        The number of google search pages to process when scraping names,
+        the default is 5 pages, the -s switch must be specified.
+-s, --scrap <value>
+        The maximum number of subdomains that will be scraped from Google (default 15).
+
+BRUTE FORCE OPTIONS:
+-f, --file <file>
+        Read subdomains from this file to perform brute force. (Takes priority over default dns.txt)
+-u, --update <a|g|r|z>
+        Update the file specified with the -f switch with valid subdomains.
+        a (all)     Update using all results.
+        g           Update using only google scraping results.
+        r           Update using only reverse lookup results.
+        z           Update using only zonetransfer results.
+
+
+[Screenshot: terminal — dig]
+
+dig aniketpandey.website all
+
+;; Query time: 123 msec
+;; SERVER: 1.1.1.1#53(1.1.1.1)
+;; WHEN: Wed Jun 24 19:25:01 IST 2026
+;; MSG SIZE  rcvd: 65
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 38987
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;all.                           IN      A
+
+;; AUTHORITY SECTION:
+.                       86400   IN      SOA     a.root-servers.net. nstld.verisign-grs.com. 2026062400 1800 900 604800 86400
+
+;; Query time: 41 msec
+;; SERVER: 1.1.1.1#53(1.1.1.1)
+;; WHEN: Wed Jun 24 19:25:01 IST 2026
+;; MSG SIZE  rcvd: 107
+
+dig axfr brynne.ns.cloudflare.com aniketpandey.website
+
+; <<>> DiG 9.10.6 <<>> axfr brynne.ns.cloudflare.com aniketpandey.website
+;; global options: +cmd
+; Transfer failed.
+; Transfer failed.
+
+
+[Screenshot: terminal — dig zone transfer against zonetransfer.me]
+
+[tail end of the previous dnsenum output, left edge cropped in the recording:]
+...e.                    7200    IN      A       5.196.105.14
+...e.                    300     IN      TXT     "'><script>alert('Boo')</script>"
+
+/usr/share/dnsenum/dns.txt:
+
+$ dig
+    - DNS lookup utility
+...xfr @nsztm1.digi.ninja zonetransfer.me
+
+; <<>> DiG 9.x.x-Debian <<>> axfr @nsztm1.digi.ninja zonetransfer.me
+;; global options: +cmd
+zonetransfer.me.        7200    IN      SOA     nsztm1.digi.ninja. robin.digi.ninja. 2019100801 172800 900 1209600 3600
+zonetransfer.me.        300     IN      HINFO   "Casio fx-700G" "Windows XP"
+zonetransfer.me.        301     IN      TXT     "google-site-verification=tyP28J7JAUHA9fw2sHXMgcCC0I6XBmmoVi04VlMewxA"
+zonetransfer.me.        7200    IN      MX      0 ASPMX.L.GOOGLE.COM.
+zonetransfer.me.        7200    IN      MX      10 ALT1.ASPMX.L.GOOGLE.COM.
+zonetransfer.me.        7200    IN      MX      10 ALT2.ASPMX.L.GOOGLE.COM.
+zonetransfer.me.        7200    IN      MX      20 ASPMX2.GOOGLEMAIL.COM.
+zonetransfer.me.        7200    IN      MX      20 ASPMX3.GOOGLEMAIL.COM.
+zonetransfer.me.        7200    IN      MX      20 ASPMX4.GOOGLEMAIL.COM.
+zonetransfer.me.        7200    IN      MX      20 ASPMX5.GOOGLEMAIL.COM.
+zonetransfer.me.        7200    IN      A       5.196.105.14
+zonetransfer.me.        7200    IN      NS      nsztm1.digi.ninja.
+zonetransfer.me.        7200    IN      NS      nsztm2.digi.ninja.
+
+
+[Screenshot: terminal — fierce]
+
+kali@kali:~$ fierce
+You have to use the -dns switch with a domain after it.
+Type: fierce -h for help
+Exiting...
+kali@kali:~$ man fierce
+No manual entry for fierce
+kali@kali:~$ fierce -h
+fierce (C) Copywrite 2006,2007 - By RSnake at http://ha.ckers.org/fierce/
+
+    Usage: fierce [-dns example.com] [OPTIONS]
+
+Overview:
+    Fierce is a semi-lightweight scanner that helps locate non-contiguous
+    IP space and hostnames against specified domains.  It's really meant
+    as a pre-cursor to nmap, unicornscan, nessus, nikto, etc, since all
+    of those require that you already know what IP space you are looking
+    for.  This does not perform exploitation and does not scan the whole
+    internet indiscriminately.  It is meant specifically to locate likely
+    targets both inside and outside a corporate network.  Because it uses
+    DNS primarily you will often find mis-configured networks that leak
+    internal address space. That's especially useful in targeted malware.
+
+Options:
+    -connect        Attempt to make http connections to any non RFC1918
+                    (public) addresses.  This will output the return headers but
+                    be warned, this could take a long time against a company with
+                    many targets, depending on network/machine lag.  I wouldn't
+                    recommend doing this unless it's a small company or you have a
+                    lot of free time on your hands (could take hours-days).
+                    Inside the file specified the text "Host:\n" will be replaced
+                    [screenshot ends here]
+
+
+================================================================
+PAGE 9
+================================================================
+
+[Screenshot: terminal — nmap ping sweep]
+
+~ % sudo nmap -sn 192.168.31.0/24
+Password:
+
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-06-24 19:33 IST
+Nmap scan report for 192.168.31.1
+Host is up (0.012s latency).
+MAC Address: 84:28:D6:39:1E:8B (Unknown)
+
+Nmap scan report for 192.168.31.77
+Host is up (0.065s latency).
+MAC Address: D2:9D:20:43:67:02 (Unknown)
+
+Nmap scan report for 192.168.31.138
+Host is up (0.068s latency).
+MAC Address: B8:3B:CC:07:99:35 (Xiaomi Communications)
+
+Nmap scan report for 192.168.31.171
+Host is up.
+
+Nmap done: 256 IP addresses (4 hosts up) scanned in 4.92 seconds
+
+
+[Screenshot: terminal — netdiscover install and run]
+
+kali@kali:~$ netdiscover
+bash: netdiscover: command not found
+kali@kali:~$ sudo apt-get install netdiscover -y
+Reading package lists... Done
+Building dependency tree
+Reading state information... Done
+The following packages will be upgraded:
+  netdiscover
+1 upgraded, 0 newly installed, 6 to remove and 1724 not upgraded.
+Need to get 448 kB of archives.
+After this operation, 256 kB of additional disk space will be used.
+Get:1 http://kali.download/kali kali-rolling/main amd64 netdiscover amd64 0.9-1 [448 kB]
+Fetched 448 kB in 1s (361 kB/s)
+(Reading database ... 276243 files and directories currently installed.)
+Preparing to unpack .../netdiscover_0.9-1_amd64.deb ...
+Unpacking netdiscover (0.9-1) over (0.7-1) ...
+Setting up netdiscover (0.9-1) ...
+Processing triggers for kali-menu (2020.3.2) ...
+Processing triggers for man-db (2.9.3-2) ...
+
+kali@kali:~$ netdiscover -i eth0 -r 192.168.2.0/24
+bash: netdiscover: command not found
+
+
+[Screenshot: terminal — nmap default scan vs -Pn]
+
+root@attackdefense:~# nmap 10.4.19.218
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2022-05-04 02:48 IST
+Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn
+Nmap done: 1 IP address (0 hosts up) scanned in 3.10 seconds
+
+root@attackdefense:~# nmap -Pn 10.4.19.218
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2022-05-04 02:49 IST
+Nmap scan report for 10.4.19.218
+Host is up (0.0098s latency).
+Not shown: 993 filtered ports
+
+PORT      STATE SERVICE
+80/tcp    open  http
+135/tcp   open  msrpc
+139/tcp   open  netbios-ssn
+445/tcp   open  microsoft-ds
+3389/tcp  open  ms-wbt-server
+49154/tcp open  unknown
+49155/tcp open  unknown
+
+Nmap done: 1 IP address (1 host up) scanned in 4.77 seconds
+
+
+[Screenshot: terminal — nmap fast scan]
+
+root@attackdefense:~# nmap -Pn -F 10.4.19.218
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2022-05-04 02:53 IST
+Nmap scan report for 10.4.19.218
+Host is up (0.0093s latency).
+Not shown: 93 filtered ports
+
+PORT      STATE SERVICE
+80/tcp    open  http
+135/tcp   open  msrpc
+139/tcp   open  netbios-ssn
+445/tcp   open  microsoft-ds
+3389/tcp  open  ms-wbt-server
+49154/tcp open  unknown
+49155/tcp open  unknown
+
+Nmap done: 1 IP address (1 host up) scanned in 1.75 seconds
+
+
+[Screenshot: terminal — nmap fast scan with version detection]
+
+root@attackdefense:~# nmap -Pn -F -sV 10.4.19.218
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2022-05-04 02:59 IST
+
+
+[Screenshot: terminal — nmap fast scan with version, OS and default scripts]
+
+root@attackdefense:~# nmap -Pn -F -sV -O -sC 10.4.19.218 -v
+
+Starting Nmap 7.70 ( https://nmap.org ) at 2022-05-04 03:05 IST
+
+
+[Screenshot: text block]
+
+=============================================================
+  INE - Assessment Methodologies: Information Gathering CTF 1
+  Full Walkthrough | Target: http://target.ine.local
+=============================================================
+
+TOOLS: curl, dirb, HTTrack
+RESULT: 5 of 5 flags captured
+
+
+================================================================
+PAGE 10
+================================================================
+
+-------------------------------------------------------------
+FLAG 1 - robots.txt
+"This tells search engines what to and what not to avoid."
+-------------------------------------------------------------
+
+Command:
+  curl http://target.ine.local/robots.txt
+
+What happens:
+  The robots.txt file is a standard file used to instruct search engine
+  crawlers. On this target, the flag is embedded directly inside the
+  file content.
+
+
+-------------------------------------------------------------
+FLAG 2 - WordPress Version via HTML Meta Generator Tag
+"What website is running on the target, and what is its version?"
+-------------------------------------------------------------
+
+Command:
+  curl -s http://target.ine.local | grep -i "generator"
+
+Output:
+  <meta name="generator" content="WordPress 6.5.3 - FL@G2{46308b14a4204a99adc2f08917a4b0a1}" />
+
+NOTE:
+  curl -I only shows the Apache Server: header.
+  The actual flag is hidden inside the HTML <meta name="generator"> tag in
+  the page source. Always grep the full page, not just headers.
+
+
+================================================================
+PAGE 11
+================================================================
+
+-------------------------------------------------------------
+FLAG 3 - Directory Browsing
+"Directory browsing might reveal where files are stored."
+-------------------------------------------------------------
+
+Command:
+  dirb http://target.ine.local -w > dirb.txt
+  cat dirb.txt
+
+What happens:
+  dirb brute-forces paths on the webserver. Look for directories returning
+  200/403 with open listings. Open those directories in Firefox or curl
+  them - the flag is inside a listed file.
+
+
+-------------------------------------------------------------
+FLAG 4 - Backup File in Webroot
+"An overlooked backup file in the webroot can be problematic."
+-------------------------------------------------------------
+
+Since dirb confirmed a WordPress installation, target wp-config.php which
+is the main WordPress config file often left with backup copies.
+
+Step 1 - Check which backup extension exists:
+
+
+================================================================
+PAGE 12
+================================================================
+
+  for ext in .bak .old .orig .backup ~ .save; do
+    code=$(curl -s -o /dev/null -w "%{http_code}" \
+       http://target.ine.local/wp-config.php$ext)
+    echo "$code -> wp-config.php$ext"
+  done
+
+Step 2 - Read the file that returns 200:
+  curl http://target.ine.local/wp-config.php.bak
+
+The flag is embedded in the backup file content.
+
+
+-------------------------------------------------------------
+FLAG 5 - HTTrack Website Mirror
+"Certain files may reveal something interesting when mirrored."
+-------------------------------------------------------------
+
+Commands:
+     httrack http://target.ine.local -O /tmp/mirror
+     grep -r "flag\|FL@G\|FLAG" /tmp/mirror/
+
+What happens:
+  HTTrack mirrors the entire website locally including files only reachable
+  via internal links - files that normal browsing and dirb may miss. The
+  flag is found inside one of the mirrored files.
+
+
+-------------------------------------------------------------
+SUMMARY
+-------------------------------------------------------------
+
+
+================================================================
+PAGE 13
+================================================================
+
+  Flag 1      ->   curl http://target.ine.local/robots.txt
+  Flag 2      ->   curl -s http://target.ine.local | grep -i "generator"
+  Flag 3      ->   dirb http://target.ine.local -w > dirb.txt
+  Flag 4      ->   curl http://target.ine.local/wp-config.php.bak
+  Flag 5      ->   httrack http://target.ine.local -O /tmp/mirror
+                   grep -r "FL@G" /tmp/mirror/
+
+=============================================================
